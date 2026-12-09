@@ -1,0 +1,13 @@
+#!/bin/sh
+# Agent documentation check. Blocks the commit if it fails.
+# Skip it once with: git commit --no-verify
+if [ -f ".agents/tools/verify-docs.ps1" ]; then
+  TOOL=".agents/tools/verify-docs.ps1"
+elif [ -n "$AGENT_DOCS_TOOLS" ] && [ -f "$AGENT_DOCS_TOOLS/verify-docs.ps1" ]; then
+  TOOL="$AGENT_DOCS_TOOLS/verify-docs.ps1"
+else
+  echo "verify-docs.ps1 not found. Copy it to .agents/tools/ or run sync-skills.ps1 -Apply." >&2
+  exit 1
+fi
+if command -v pwsh >/dev/null 2>&1; then PS=pwsh; else PS=powershell.exe; fi
+"$PS" -NoProfile -ExecutionPolicy Bypass -File "$TOOL" -Project .
