@@ -36,6 +36,7 @@ Explicit approval: an affirmative reply to an action already described. It cover
 | TESTS.md | Test cases, results, risks and findings | When planning, testing or closing work |
 | plans/INDEX.md | Plans and their status | When creating or looking up a plan |
 | README.md | Overview for people | When usage changes |
+| docs/documentaci_n_del_proyecto_sads_pricing_matrix_calculator.md | Requirement source written by the user | When planning or changing scope |
 
 ## Approvals
 | ID | Action | Value |
@@ -56,6 +57,7 @@ Explicit approval: an affirmative reply to an action already described. It cover
 - Stack: NetSuite SuiteCloud (SDF), SuiteScript 2.1, JavaScript, Jest
 - File threshold for splitting: 5
 - Test evidence location: "Result or evidence" column of TESTS.md
+- Sandbox account: auth ID Almetal_SB
 
 ## Naming conventions
 None. See WORKFLOW.md, section Naming.
@@ -64,12 +66,15 @@ None. See WORKFLOW.md, section Naming.
 | Action | Command | Status | Permission |
 | --- | --- | --- | --- |
 | Test | npm test | declared | allowed |
-| Validate | suitecloud project:validate | declared | allowed |
+| Validate | suitecloud project:validate | run | allowed |
 | Deploy | suitecloud project:deploy | declared | ask |
 | Install dependencies | npm install | declared | ask |
+| List account objects | suitecloud object:list | run | ask |
+| Import account objects | suitecloud object:import | run | ask |
+| Import account configuration | suitecloud config:import | run | ask |
 
 ## Architecture
-- Folder structure: PENDING: confirm folder structure. Observed: src/ (FileCabinet/, Objects/, deploy.xml, manifest.xml) and __tests__/ (sample-test.js).
+- Folder structure: Scripts live in src/FileCabinet/SuiteScripts/SADS_Pricing_Matrix_Calculator/ (src/deploy.xml). Script file prefixes are SADS_SL_, SADS_MR_, SADS_SS_, SADS_UE_, SADS_CS_ and SADS_CM_ ([P001](plans/P001-pricing-matrix/plan-pmc.md), Components). PENDING: subfolders.
 - Structural style: Ports and adapters (clean architecture level 2). Pure business rules in custom modules (SADS_CM_*) with no N/ imports, tested with Jest; thin entry points; NetSuite access only in adapters.
 
 ## Project rules
