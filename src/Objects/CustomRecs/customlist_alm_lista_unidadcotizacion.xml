@@ -1,0 +1,54 @@
+<customlist scriptid="customlist_alm_lista_unidadcotizacion">
+  <description>Lista de unidades de medidas</description>
+  <isinactive>F</isinactive>
+  <ismatrixoption>T</ismatrixoption>
+  <isordered>F</isordered>
+  <name>Unidades de Cotización</name>
+  <customvalues>
+    <customvalue scriptid="val_5381519_5490848_176">
+      <abbreviation>Cm</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Centimetro</value>
+    </customvalue>
+    <customvalue scriptid="val_5381516_5490848_955">
+      <abbreviation>Kg</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Kilogramo</value>
+    </customvalue>
+    <customvalue scriptid="val_5381523_5490848_148">
+      <abbreviation>Lb</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Libra</value>
+    </customvalue>
+    <customvalue scriptid="val_5491630_5490848_138">
+      <abbreviation>L</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Litro</value>
+    </customvalue>
+    <customvalue scriptid="val_5381518_5490848_305">
+      <abbreviation>Mt</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Metro</value>
+    </customvalue>
+    <customvalue scriptid="val_5381521_5490848_196">
+      <abbreviation>Ft</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Pie</value>
+    </customvalue>
+    <customvalue scriptid="val_5381517_5490848_900">
+      <abbreviation>Pza</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Pieza</value>
+    </customvalue>
+    <customvalue scriptid="val_5381522_5490848_182">
+      <abbreviation>In</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Pulgada</value>
+    </customvalue>
+    <customvalue scriptid="val_5381520_5490848_239">
+      <abbreviation>Tn</abbreviation>
+      <isinactive>F</isinactive>
+      <value>Tonelada</value>
+    </customvalue>
+  </customvalues>
+</customlist>

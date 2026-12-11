@@ -1,0 +1,25 @@
+<scheduledscript scriptid="customscript_drt_exchangerate_banxico_sc">
+  <description></description>
+  <isinactive>F</isinactive>
+  <name>DRT Exchangerate Banxico SC</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <scriptfile>[/SuiteBundles/Bundle 320221/drt_exchange_rate_banxico_sc.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_drt_exchangerate_banxico_sc">
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <status>NOTSCHEDULED</status>
+      <title>DRT Exchangerate Banxico SC</title>
+      <recurrence>
+        <daily>
+          <everyxdays>1</everyxdays>
+          <repeat></repeat>
+          <startdate>2020-02-11</startdate>
+          <starttime>13:00:00Z</starttime>
+        </daily>
+      </recurrence>
+    </scriptdeployment>
+  </scriptdeployments>
+</scheduledscript>

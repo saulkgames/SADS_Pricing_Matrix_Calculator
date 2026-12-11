@@ -1,0 +1,822 @@
+<features>
+  <feature label="Departments">
+    <id>DEPARTMENTS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Locations">
+    <id>LOCATIONS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Classes">
+    <id>CLASSES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Projects">
+    <id>JOBS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multiple Units of Measure">
+    <id>UNITSOFMEASURE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Use Deletion Reason">
+    <id>TRANDELETIONREASONCODE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multi Subsidiary Customer">
+    <id>MULTISUBSIDIARYCUSTOMER</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Advanced Numbering">
+    <id>ADVANCEDNUMBERINGSEQUENCES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multi-Language">
+    <id>MULTILANGUAGE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multiple Currencies">
+    <id>MULTICURRENCY</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multi-Currency Customers">
+    <id>MULTICURRENCYCUSTOMER</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multi-Currency Vendors">
+    <id>MULTICURRENCYVENDOR</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Currency Exchange Rate Integration">
+    <id>FXRATEUPDATES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Currency Exchange Rate Types">
+    <id>FXRATETYPE</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Worldwide Support for Phone Number Formatting">
+    <id>INTERNATIONALPHONENUMBERS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Inline Editing">
+    <id>EXTREMELIST</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Enhanced File Security">
+    <id>FCEXPENSE</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Expense migration scheduled from start">
+    <id>FCEXPENSEMIGRATECONTROLLER</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Duplicate Detection &amp; Merge">
+    <id>DUPLICATES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="File Cabinet Advanced Security">
+    <id>FCADVANCEDSECURITY</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="IP Address Rules">
+    <id>IPADDRESSRULES</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Login Notification">
+    <id>LOGINNOTIFICATION</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Multiple sessions for 2FA-protected users">
+    <id>MULTISESSION</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Disable Passkey as 2FA">
+    <id>PASSKEYTFA</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Require 2FA for all employee roles">
+    <id>MANDATORYTFAFORALLROLES</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Mobile Push Notification">
+    <id>MOBILEPUSHNTF</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Accounting">
+    <id>ACCOUNTING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="A/R">
+    <id>RECEIVABLES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="A/P">
+    <id>PAYABLES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Accounting Periods">
+    <id>ACCOUNTINGPERIODS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="GL Audit Numbering">
+    <id>GLAUDITNUMBERING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Expense Allocation">
+    <id>EXPENSEALLOCATION</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Dynamic Allocation">
+    <id>DYNALLOCATION</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multiple Budgets">
+    <id>MULTIPLEBUDGETS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Intercompany Time and Expense">
+    <id>INTERCOMPANYTIMEEXPENSE</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Automated Intercompany Management">
+    <id>INTERCOMPANYAUTOELIMINATION</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Automated Intercompany Drop Ship">
+    <id>INTERCOMPANYAUTODROPSHIP</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Intercompany Framework">
+    <id>INTERCOMPANYFRAMEWORK</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Consolidated Payments">
+    <id>CONSOLPAYMENTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="In-Transit Payments">
+    <id>INTRANSITPAYMENTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Vendor Prepayments">
+    <id>VENDORPREPAYMENTS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multiple Calendars">
+    <id>MULTIPLECALENDARS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Statistical Accounts">
+    <id>STATACCOUNTING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Foreign currency variance mapping">
+    <id>GAINLOSSACCTMAPPING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Installments">
+    <id>INSTALLMENTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Period End Journal Entries">
+    <id>PERIODENDJOURNALENTRIES</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Balancing Segments">
+    <id>BALANCING_SEGMENTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Exception Management">
+    <id>FINANCIAL_EXCEPTION_MANAGEMENT</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Exception Management Models">
+    <id>EXCEPTION_MANAGEMENT_MODELS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Payment Date Prediction">
+    <id>PREDICTED_PAYMENT_DATE</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Intelligent Close Manager">
+    <id>CONTINUOUS_CLOSE_MANAGER</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Account reconciliation (NetSuite Next only)">
+    <id>ACCOUNT_RECONCILIATION</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Enriched Bank Data">
+    <id>ENRICHED_BANK_DATA</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Transaction Matching Assistant">
+    <id>TRANSACTION_MATCHING_ASSISTANT</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Autocreate Transaction Suggestions for Bank Reconciliation">
+    <id>AUTOCREATE_TXN_SUGGESTIONS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Lease Accounting">
+    <id>LEASE_ACCOUNTING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Amortization">
+    <id>AMORTIZATION</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Advanced Taxes">
+    <id>ADVTAXENGINE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="EU One Stop Shop">
+    <id>MOSS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="SuiteTax">
+    <id>TAX_OVERHAULING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Tax Inclusive Pricing">
+    <id>TAXINCLUSIVEPRICING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Estimates">
+    <id>ESTIMATES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Sales Orders">
+    <id>SALESORDERS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Return Authorizations">
+    <id>RETURNAUTHS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Purchase Orders">
+    <id>PURCHASEORDERS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="{#Vendor Return Authorizations#}">
+    <id>VENDORRETURNAUTHS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Request For Quote">
+    <id>RFQ</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Requisitions">
+    <id>REQUISITIONS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Purchase Contracts">
+    <id>PURCHASECONTRACTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Blanket Purchase Orders">
+    <id>BLANKETPURCHASEORDERS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multiple Prices">
+    <id>MULTPRICE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Quantity Pricing">
+    <id>QUANTITYPRICING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Advanced Pricing">
+    <id>ADVANCEDPRICING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Gross Profit">
+    <id>GROSSPROFIT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Promotion Codes">
+    <id>PROMOCODES</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="SuitePromotions">
+    <id>STACKABLEPROMOTIONS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Auto-Apply Promotions">
+    <id>AUTOAPPLYPROMOTIONS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Required Deposit Workflow">
+    <id>REQUIREDDEPOSITWORKFLOW</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Automatic Location Assignment">
+    <id>AUTOLOCATIONASSIGNMENT</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Advanced Shipping">
+    <id>ADVSHIPPING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Pick, Pack and Ship">
+    <id>PICKPACKSHIP</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Fulfillment Request">
+    <id>FULFILLMENTREQUEST</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Store Pickup">
+    <id>STOREPICKUP</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Shipping Label Integration">
+    <id>SHIPPINGLABELS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Advanced Receiving">
+    <id>ADVRECEIVING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multiple Shipping Routes">
+    <id>MULTISHIPTO</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Shipping Partners">
+    <id>SHIPPINGPARTNERS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Inbound Shipment Management">
+    <id>INBOUNDSHIPMENT</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Bill Costs To Customers">
+    <id>BILLSCOSTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Advanced Billing">
+    <id>ADVBILLING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Billing Operations">
+    <id>BILLINGWORKCENTER</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Payment Reminders">
+    <id>PAYMENTREMINDERS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Invoice Groups">
+    <id>INVOICEGROUP</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Credit Card Payments">
+    <id>CCTRACKING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Credit Card Soft Descriptors">
+    <id>SOFTDESCRIPTORS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="PayPal Integration">
+    <id>PAYPALINTEGRATION</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Payment Instruments">
+    <id>PAYMENTINSTRUMENTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Vendor Payment Instruments">
+    <id>VENDOR_PAYMENT_INSTRUMENTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Payment Link">
+    <id>PAYMENTLINK</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Drop Shipments &amp; Special Orders">
+    <id>DROPSHIPMENTS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Matrix Items">
+    <id>MATRIXITEMS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multiple Vendors">
+    <id>MULTIVENDOR</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Gift Certificates">
+    <id>GIFTCERTIFICATES</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Bar Coding and Item Labels">
+    <id>BARCODES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Merchandise Hierarchy">
+    <id>MERCHANDISEHIERARCHY</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Advanced Item Location Configuration">
+    <id>ENHANCEDINVENTORYLOCATION</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Personalized Catalog Views">
+    <id>PERSONALIZED_CATALOG_VIEWS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Inventory">
+    <id>INVENTORY</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multi-Location Inventory">
+    <id>MULTILOCINVT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Serialized Inventory">
+    <id>SERIALIZEDINVENTORY</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Lot Tracking">
+    <id>LOTNUMBEREDINVENTORY</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Bin Management">
+    <id>BINMANAGEMENT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Advanced Bin/Numbered Inventory Management">
+    <id>ADVBINSERIALLOTMGMT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Inventory Status">
+    <id>INVENTORYSTATUS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Warehouse Management">
+    <id>WMSSYSTEM</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Advanced Inventory Management">
+    <id>ADVINVENTORYMGMT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Consigned Inventory Management">
+    <id>CONSIGNED_INVENTORY_MANAGEMENT</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Landed Cost">
+    <id>LANDEDCOST</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Inventory Optimization">
+    <id>INVENTORY_OPTIMIZATION</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Supply Allocation">
+    <id>SUPPLYALLOCATION</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Sales Channel Allocation">
+    <id>SALESCHANNELALLOCATION</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Standard Costing">
+    <id>STANDARDCOSTING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Group Average Costing">
+    <id>GROUPAVERAGECOSTING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Intercompany Cross-Subsidiary Fulfillment">
+    <id>CROSSSUBSIDIARYFULFILLMENT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Centralized Purchasing and Billing">
+    <id>CENTRALIZEDPURCHASINGBILLING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Inventory Count">
+    <id>INVENTORYCOUNT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Supply Chain Control Tower">
+    <id>SUPPLYCHAINCONTROLTOWER</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Paycheck Journal">
+    <id>PAYCHECKJOURNAL</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Expense Reports">
+    <id>EXPREPORTS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Email Expense Capture">
+    <id>EMAILEXPENSECAPTURE</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Approval Routing">
+    <id>APPROVALROUTING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Per-Employee Billing Rates">
+    <id>BILLINGCLASSES</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Billing Rate Cards">
+    <id>BILLINGRATECARDS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Purchase Requests">
+    <id>PURCHASEREQS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Time Tracking">
+    <id>TIMETRACKING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Weekly Timesheets">
+    <id>WEEKLYTIMESHEETS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="New Weekly Timesheets Interface">
+    <id>WEEKLYTIMESHEETSNEWUI</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Enhanced Timesheets Using Workforce Management Wage Rules">
+    <id>OVERTIME</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Time Tracking for CRM">
+    <id>CRMTIME</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Global Permissions">
+    <id>EMPPERMS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Customer Relationship Management">
+    <id>CRM</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Sales Force Automation">
+    <id>SFA</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Customer Support and Service">
+    <id>SUPPORT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Marketing Automation">
+    <id>MARKETING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Opportunities">
+    <id>OPPORTUNITIES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Lead Conversion">
+    <id>LEADMANAGEMENT</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Advanced Forecasting">
+    <id>ADVFORECASTING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Team Selling">
+    <id>TEAMSELLING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Historical Metrics">
+    <id>HISTORICALMETRICS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Email Case Capture">
+    <id>INBOUNDCASEEMAIL</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Automated Case Escalation">
+    <id>ESCALATIONRULES</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Knowledge Base">
+    <id>KNOWLEDGEBASE</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Help Desk">
+    <id>HELPDESK</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Online Forms">
+    <id>EXTCRM</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Mail Merge">
+    <id>MAILMERGE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="CRM Template Categories">
+    <id>CRM_TEMPLATE_CATEGORIES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Capture Email Replies">
+    <id>EMAILINTEGRATION</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Subscription Categories">
+    <id>CAMPAIGNSUBSCRIPTIONS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Upsell Manager">
+    <id>UPSELL</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Sales Campaigns">
+    <id>SALESCAMPAIGNS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Partner Relationship Management">
+    <id>PRM</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Multi-Partner Management">
+    <id>MULTIPARTNER</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="KPI Scorecards">
+    <id>KPIREPORTS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Tableau® Workbook Export">
+    <id>TABLEAU</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="SuiteAnalytics Workbook">
+    <id>USR</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Cached Data in Datasets">
+    <id>SUITECUBE_ENTERPRISE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Supply Chain Predicted Risks">
+    <id>SUPPLYCHAINPREDICTEDRISKS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="HTML Formulas in Search">
+    <id>HTML_FORMULAS_IN_SEARCH</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="{#SaaS Metric#} Reporting">
+    <id>SAASMETRICS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Website">
+    <id>WEBSITE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Site Builder (Website)">
+    <id>SITEBUILDER</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Site Builder (Web Store)">
+    <id>SITEBUILDER_STORE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Descriptive URLs">
+    <id>SITELOCATIONALIASES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="URL Component Aliases">
+    <id>URLCOMPONENTALIASES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Web Site Duplicate Email Management">
+    <id>WEBDUPLICATEEMAILMANAGEMENT</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Document Publishing">
+    <id>DOCUMENTPUBLISHING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Intranet">
+    <id>INTRANET</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Customer Access">
+    <id>CUSTOMERACCESS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Online Ordering">
+    <id>ONLINEORDERING</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Vendor Access">
+    <id>VENDORACCESS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Partner Access">
+    <id>PARTNERACCESS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Advanced Partner Access">
+    <id>ADVPARTNERACCESS</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Item Options">
+    <id>ITEMOPTIONS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Custom Records">
+    <id>CUSTOMRECORDS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Advanced PDF/HTML Templates">
+    <id>ADVANCEDPRINTING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Remove Personal Information">
+    <id>PI_REMOVAL</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Client SuiteScript">
+    <id>CUSTOMCODE</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Server SuiteScript">
+    <id>SERVERSIDESCRIPTING</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="SuiteFlow">
+    <id>WORKFLOW</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Custom GL Lines">
+    <id>CUSTOMGLLINES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Custom Transactions">
+    <id>CUSTOMTRANSACTIONS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Custom Segments">
+    <id>CUSTOMSEGMENTS</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="Create bundles with SuiteBundler">
+    <id>CREATESUITEBUNDLES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="SOAP Web Services">
+    <id>WEBSERVICESEXTERNAL</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="REST Web Services">
+    <id>RESTWEBSERVICES</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="SuiteSignOn">
+    <id>SUITESIGNON</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="OpenID Single Sign-on">
+    <id>OPENIDSSO</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="OpenID Connect (OIDC) Single Sign-on">
+    <id>OIDC</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="SAML Single Sign-on">
+    <id>SAMLSSO</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Token-based Authentication">
+    <id>TBA</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="OAuth 2.0">
+    <id>OAUTH2</id>
+    <status>ENABLED</status>
+  </feature>
+  <feature label="NetSuite as OIDC Provider">
+    <id>NSASOIDCPROVIDER</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Disable Inbound Single Sign-on">
+    <id>KILLINBOUNDSSO</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="Telephony Integration">
+    <id>TELEPHONY</id>
+    <status>DISABLED</status>
+  </feature>
+  <feature label="SuiteApp Control Center">
+    <id>SUITEAPPCONTROLCENTER</id>
+    <status>DISABLED</status>
+  </feature>
+</features>

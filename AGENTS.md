@@ -51,7 +51,7 @@ Explicit approval: an affirmative reply to an action already described. It cover
 ## Project
 - Name: Sistema de actualizacon de precios
 - Purpose: Mass, traceable update of inventory item prices (stored price fields and price levels "Precio base" and "SUBSIDIARIAS") driven by Price Family and Margin Family changes made in a single Suitelet, and by USD exchange rate changes, with a processing queue and audit log.
-- Boundaries: Not a per-customer, discount or promotion pricing engine. Does not calculate taxes. Does not create items. Covers inventory items only. Does not recalculate prices on individual item edits.
+- Boundaries: Not a per-customer, discount or promotion pricing engine. Does not calculate taxes. Does not create items. Covers inventory items only.
 - Owner: Saul Angulo Dev Services
 - Stack: NetSuite SuiteCloud (SDF), SuiteScript 2.1, JavaScript, Jest
 - File threshold for splitting: 5

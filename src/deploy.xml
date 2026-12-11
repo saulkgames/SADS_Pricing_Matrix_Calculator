@@ -1,14 +1,11 @@
 <deploy>
-    <configuration>
-        <path>~/AccountConfiguration/*</path>
-    </configuration>
+    <!-- Deploy only what this project owns. Objects and files imported from the
+         account for reference (src/Objects/Reference, src/FileCabinet/SuiteScripts/*
+         outside this project folder, src/AccountConfiguration) are never deployed. -->
     <files>
-        <path>~/FileCabinet/*</path>
+        <path>~/FileCabinet/SuiteScripts/SADS_Pricing_Matrix_Calculator/*</path>
     </files>
     <objects>
-        <path>~/Objects/*</path>
+        <path>~/Objects/SADS/*</path>
     </objects>
-    <translationimports>
-        <path>~/Translations/*</path>
-    </translationimports>
 </deploy>

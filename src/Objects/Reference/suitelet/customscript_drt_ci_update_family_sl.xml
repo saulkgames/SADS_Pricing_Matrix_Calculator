@@ -1,0 +1,25 @@
+<suitelet scriptid="customscript_drt_ci_update_family_sl">
+  <description></description>
+  <isinactive>F</isinactive>
+  <name>DRT CI - Family Update</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <notifyuser>F</notifyuser>
+  <scriptfile>[/SuiteScripts/drt_almetal_costo_articulos/drt_ci_update_family_sl.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_drt_ci_update_family_sl">
+      <allemployees>T</allemployees>
+      <allpartners>F</allpartners>
+      <allroles>T</allroles>
+      <audslctrole>CUSTOMER_CENTER|EMPLOYEE_CENTER|VENDOR_CENTER|PARTNER_CENTER|SHOPPER|NETSUITE_SUPPORT_CENTER__BASIC|NETSUITE_SUPPORT_CENTER|ONLINE_FORM_USER</audslctrole>
+      <eventtype></eventtype>
+      <isdeployed>T</isdeployed>
+      <isonline>F</isonline>
+      <loglevel>AUDIT</loglevel>
+      <runasrole>ADMINISTRATOR</runasrole>
+      <status>RELEASED</status>
+      <title>DRT CI - Family Update</title>
+    </scriptdeployment>
+  </scriptdeployments>
+</suitelet>

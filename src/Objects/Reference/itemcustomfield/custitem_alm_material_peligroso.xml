@@ -1,0 +1,62 @@
+<itemcustomfield scriptid="custitem_alm_material_peligroso">
+  <accesslevel>2</accesslevel>
+  <aidescription></aidescription>
+  <appliestogroup>F</appliestogroup>
+  <appliestoinventory>T</appliestoinventory>
+  <appliestokit>F</appliestokit>
+  <appliestononinventory>T</appliestononinventory>
+  <appliestoothercharge>F</appliestoothercharge>
+  <appliestopricelist>F</appliestopricelist>
+  <appliestoservice>F</appliestoservice>
+  <appliestospecificitems>F</appliestospecificitems>
+  <appliestosubplan>F</appliestosubplan>
+  <applyformatting>F</applyformatting>
+  <checkspelling>F</checkspelling>
+  <defaultchecked>F</defaultchecked>
+  <defaultselection></defaultselection>
+  <defaultvalue></defaultvalue>
+  <description>Indica si el material es peligroso, según el valor de la columna: Material peligroso del catalogo de calve y producto de servicio del SAT.&#xd;
+&amp;lt;br/&amp;gt;&#xd;
+&amp;lt;br/&amp;gt;&#xd;
+0: No es material peligroso, no debe ir la etiqueta material peligroso&#xd;
+0,1: Es a material peligroso, según la consideración del transportista.&#xd;
+1: Es material peligroso, se requiere le etiqueta MaterialPeligroso e información de aseguradora de medio ambiente, póliza de seguro medio ambiente y cantidad de seguro medio ambiente.</description>
+  <displayheight></displayheight>
+  <displaytype>NORMAL</displaytype>
+  <displaywidth></displaywidth>
+  <dynamicdefault></dynamicdefault>
+  <enabletextenhance>F</enabletextenhance>
+  <encryptatrest>F</encryptatrest>
+  <fieldtype>CHECKBOX</fieldtype>
+  <globalsearch>F</globalsearch>
+  <help>Indica si el material es peligroso, según el valor de la columna: Material peligroso del catalogo de calve y producto de servicio del SAT.&#xd;
+&#xd;
+0: No es material peligroso, no debe ir la etiqueta material peligroso&#xd;
+0,1: Es a material peligroso, según la consideración del transportista.&#xd;
+1: Es material peligroso, se requiere le etiqueta MaterialPeligroso e información de Clave del material peligroso, tipo de embalaje, información de aseguradora de medio ambiente, póliza de seguro medio ambiente y cantidad de seguro medio ambiente.</help>
+  <includechilditems>F</includechilditems>
+  <isformula>F</isformula>
+  <ismandatory>F</ismandatory>
+  <ismhitemattribute>F</ismhitemattribute>
+  <isparent>F</isparent>
+  <itemmatrix>F</itemmatrix>
+  <itemsubtype>BOTH</itemsubtype>
+  <label>Material Peligroso SAT</label>
+  <linktext></linktext>
+  <maxlength></maxlength>
+  <maxvalue></maxvalue>
+  <minvalue></minvalue>
+  <onparentdelete></onparentdelete>
+  <parentsubtab></parentsubtab>
+  <searchcomparefield></searchcomparefield>
+  <searchdefault></searchdefault>
+  <searchlevel>2</searchlevel>
+  <selectrecordtype></selectrecordtype>
+  <showhierarchy>F</showhierarchy>
+  <showinlist>F</showinlist>
+  <sourcefilterby></sourcefilterby>
+  <sourcefrom></sourcefrom>
+  <sourcelist></sourcelist>
+  <storevalue>T</storevalue>
+  <subtab>[scriptid=custtab_111_5259217_580]</subtab>
+</itemcustomfield>

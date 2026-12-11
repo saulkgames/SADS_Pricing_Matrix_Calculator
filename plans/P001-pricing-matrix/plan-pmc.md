@@ -1,0 +1,124 @@
+# P001: Pricing matrix calculator
+
+## Reference
+Requirement: [docs/documentaci_n_del_proyecto_sads_pricing_matrix_calculator.md](../../docs/documentaci_n_del_proyecto_sads_pricing_matrix_calculator.md), refined in design sessions on 2026-12-09 and 2026-12-10 (design v1 approved by the user on 2026-12-10).
+
+## Objective
+Update inventory item prices in bulk and with traceability from a single Suitelet, driven by Price Family and Margin Family changes and by USD exchange rate changes, through a processing queue that doubles as audit log.
+
+## Scope
+- Suitelet to edit Price Families and Margin Families: filter, editable sublist, validations, per-family impact preview, confirmation, queue status view and retry of failed items.
+- Own pricing engine (pure module, Jest-tested) that computes every stored price field and price levels 1 "Precio base" and 6 "SUBSIDIARIAS" in MXN.
+- Processor (Map/Reduce or generated CSV + saved CSV import; chosen in P001-S02) that recalculates affected items and writes the queue log.
+- Queue and audit custom record with status, origin, totals and detail.
+- Daily exchange rate watcher that queues a recalculation of USD-quoted items when the USD rate moves beyond a threshold.
+- Lock of direct edits on the two family records (permissions first, User Event as backup).
+- Manual item edit suite that replaces the existing writers (DEC-17): a Client Script recalculates prices on manual item edits and User Event guards on items keep stored fields and price levels consistent.
+
+## Out of scope
+- Per-customer, discount or promotion pricing. Taxes.
+- Item creation. Item types other than inventory items.
+- Locking item fields (decision DEC-04).
+- Retiring the existing workflows, locked script and CSV process before the project suite covers their writes (DEC-17, P001-S07).
+
+## Decisions
+| ID | Decision |
+| --- | --- |
+| DEC-01 | Own engine computes and writes all stored price fields and price levels; it does not rely on the existing workflow or script. |
+| DEC-02 | The Suitelet is the only trigger for bulk updates. Individual item edits follow DEC-17. |
+| DEC-03 | Write mechanism (Map/Reduce vs CSV import) decided by a measured spike. |
+| DEC-04 | Lock applies to the Price Family and Margin Family records only. |
+| DEC-05 | An exchange rate change queues a recalculation automatically (daily Scheduled script). |
+| DEC-06 | Conversion currency: US Dollar (id 2). Base currency: MXN (id 1). |
+| DEC-07 | Price level 1 = final price. Price level 6 = price without margin x 1.08, rounded to 2 decimals. |
+| DEC-08 | Items missing a family are skipped and reported in the queue record. |
+| DEC-09 | Inventory items only; sales currency MXN; families apply equally to all subsidiaries. |
+| DEC-10 | Notifications live in the queue record only; no email. |
+| DEC-11 | Failed items leave the entry as "Partial"; a Suitelet button creates a retry entry linked to the original with only the failed items. |
+| DEC-12 | Exchange rate threshold is a script parameter; the watcher runs daily with the rate of the day; changes below the threshold are logged and ignored. |
+| DEC-13 | Suitelet screen: filter (price or margin, text or group) and editable sublist (current value, new value, % change, last change date). |
+| DEC-14 | Mandatory preview before confirmation: per family, affected items and range of final price change. |
+| DEC-15 | Price Family: max +/-6% per change and at least 7 days between changes. Margin Family: own limits, pending with the client. |
+| DEC-16 | Revised 2026-12-10 after P001-S01: the engine replicates the item formulas for freight, handling and insurance (RN-03, RN-04); they are not fixed amounts. |
+| DEC-17 | Resolves D-12 (2026-12-10): `customworkflow48`, `customworkflow49`, the locked `customscript_drt_ci_update_family_precio` and the CSV import of price levels are replaced by the project suite (bulk processor, plus a Client Script and User Event guards for manual item edits) and retired in P001-S07. |
+
+## Business rules (pure domain, no N/ modules)
+| ID | Rule |
+| --- | --- |
+| RN-01 | Exchange rate = 1 when the quote currency is MXN; for USD, the NetSuite USD to MXN rate in effect on the run date. |
+| RN-02 | Unit base price = quote price x exchange rate x `custitem_alm_articulo_conversionunidad`. |
+| RN-03 | Freight = `custitem_cargofijo_flete` x weight (`custitem_drt_ci_precio_teorico`) + quote x rate x `custitem_drt_ci_flete` (%). Handling = `custitem_alm_cargofijo_maniobra` x weight + quote x rate x `custitem_drt_ci_maniobras` (%). Base price with charges = unit base price + freight + handling. |
+| RN-04 | Insurance = base price with charges x `custitem_drt_ci_cargo_seguro` (%). Price without margin = base price with charges + insurance. |
+| RN-05 | Profit amount = price without margin x (100 / (100 - margin) - 1). |
+| RN-06 | Final price = CEIL(ROUND((price without margin + profit + NVL(`custitem26`, 0)) x 4, 6)) / 4. |
+| RN-07 | Price level 1 = final price; price level 6 = ROUND(price without margin x 1.08, 2); currency MXN; first quantity break column only (Quantity Pricing is enabled). |
+| RN-08 | Stored fields written: `custitemalm_articulo_preciocotizacion` (quote), `custitem_drt_ci_margen_para_venta` (margin), `custitem11` (final), `custitem_alm_preciofinal_cargos` (without margin). The exchange rate field `custitem_drt_ci_exchangerate` is not stored and is not written. |
+| RN-09 | Skip the item, with a reason, when a family is missing or margin >= 100. |
+| RN-10 | Arithmetic uses controlled rounding so results match the formula fields to the cent. |
+
+Reference case (item form screenshot, recomputed to the cent): quote 25.10; rate 1.00; conversion 1,193.40; freight + handling 2,339.06; insurance 1% (322.93); margin 25. Results: unit base 29,954.34; with charges 32,293.40; without margin 32,616.33; profit 10,872.11; final 43,488.50; level 6 35,225.64.
+
+## Components
+Architecture level 2 (ports and adapters): several script types share the same rules and a queue, and the write adapter is interchangeable.
+
+| Component | File / script ID | Trigger | Responsibility |
+| --- | --- | --- | --- |
+| Suitelet | `SADS_SL_price_update.js` / `customscript_sads_sl_price_update` | User | Edit, validate, preview, confirm, save families, create queue entry, show status, retry failed items. |
+| Processor | `SADS_MR_price_update.js` / `customscript_sads_mr_price_update` (or CSV generator, per P001-S02) | Suitelet, watcher, previous run | Take next queued entry, recalculate and write items, update entry, chain the next entry. |
+| Exchange rate watcher | `SADS_SS_fx_watch.js` / `customscript_sads_ss_fx_watch` | Daily schedule | Compare the USD rate of the day with the last applied rate; queue an entry when the change reaches the threshold. |
+| Family guard | `SADS_UE_family_guard.js` / `customscript_sads_ue_family_guard` | beforeSubmit on both family records, including inline edit (xedit) | Reject price or margin changes that do not come from the Suitelet. |
+| Item price client | `SADS_CS_item_price.js` / `customscript_sads_cs_item_price` | Manual item edit in the UI | PENDING: behavior (D-18). Recalculates prices with the engine on manual edits. |
+| Item price guard | `SADS_UE_item_price_guard.js` / `customscript_sads_ue_item_price_guard` | beforeSubmit / afterSubmit on inventory items | PENDING: behavior (D-18). Keeps stored price fields and price levels consistent outside the processor. |
+| Pricing engine | `SADS_CM_price_engine.js` | - | RN-01 to RN-10. |
+| Family rules | `SADS_CM_family_rules.js` | - | DEC-15 validations; limits as script parameters. |
+
+## Data model
+Verified (query results and imported objects in `src/Objects/CustomRecs/`):
+- Price levels 1 "Precio base" and 6 "SUBSIDIARIAS"; currencies MXN (1) and US Dollar (2).
+- Price Family: `customrecord_pfp_famprecios` ("DRT- Familia de precios"); base price `custrecord_drt_ci_f_precio` (Currency); spot price `custrecord_drt_ci_f_precio_spot` (Float); quote unit `custrecord_alm_unidaddecotizacion_fam` (list `customlist_alm_lista_unidadcotizacion`); flag `custrecord_drt_ci_f_actualiazcion` (Checkbox "Actualizar Articulo").
+- Margin Family: `customrecord_pfp_fammargenes_` ("DRT CI - Familia de margenes"); margin `custrecord_drt_ci_m_margen` (Float); flag `custrecord_drt_ci_m_actualizacion` (Checkbox "Actualizar Articulo").
+- Item fields: resolved from imported XML in [P001-S01](P001-S01-sdf-discovery.md) Discovery of existing pricing objects with SDF, section Evidence. Inputs: `custitem_pfp_famprecios_`, `custitem_pfp_fammargenes_`, `custitem_moneda_cotizacion`, `custitem_alm_articulo_conversionunidad`, `custitem_drt_ci_precio_teorico`, `custitem_cargofijo_flete`, `custitem_drt_ci_flete`, `custitem_alm_cargofijo_maniobra`, `custitem_drt_ci_maniobras`, `custitem_drt_ci_cargo_seguro`, `custitem26`.
+
+New queue record `customrecord_sads_price_update`:
+| Field | Type | Rule |
+| --- | --- | --- |
+| Status | List `customlist_sads_pu_status`: Queued, Running, Succeeded, Failed, Partial | Partial = at least one item failed. |
+| Origin | List: Suitelet, Exchange rate, Retry | - |
+| Original entry | Record `customrecord_sads_price_update` | Retries only. |
+| Items to process | Long text (IDs) | Retries only. |
+| Affected families | Long text (JSON: ID, old value, new value) | - |
+| Applied exchange rate | Decimal | Used by the watcher. |
+| Requested by, created, started, finished | Employee / date-time | - |
+| Totals | Integers | Processed, updated, skipped, failed. |
+| Detail | Long text | Skipped and failed items with reason; overflow to an attached CSV file. |
+| Task ID | Text | - |
+
+## Slices
+| Slice | Title |
+| --- | --- |
+| [P001-S01](P001-S01-sdf-discovery.md) | Discovery of existing pricing objects with SDF |
+
+Candidate slices, written as files once the previous ones settle the unknowns:
+| Candidate | Result |
+| --- | --- |
+| P001-S02 | Map/Reduce vs CSV import spike on about 100 sandbox items; decides DEC-03. |
+| P001-S03 | Engine, queue record and processor: a manually created entry recalculates one family end to end in sandbox. |
+| P001-S04 | Suitelet with validations, preview, status view and retry. |
+| P001-S05 | Family lock: permissions plus guard User Event. |
+| P001-S06 | Exchange rate watcher. |
+| P001-S07 | Production deployment, retiring `customworkflow48`, `customworkflow49`, the locked script and the CSV process (DEC-17), with written rollback. |
+| P001-S08 | Manual item edit suite: Client Script recalculation and item User Event guards (DEC-17, D-18). |
+
+## Open decisions
+| ID | Question | Blocks |
+| --- | --- | --- |
+| D-11 | Margin Family limits and other client validations. | Closing P001-S04 |
+| D-12 | Resolved 2026-12-10 by DEC-17. | - |
+| D-17 | `customworkflow48` sets item cost and cost estimate = unit base price. Does the project suite take over that write? | P001-S07 |
+| D-18 | Manual item edit suite: which fields trigger recalculation, what the item guard blocks or rewrites, and how it skips the processor context. | P001-S08 |
+| D-13 | Are new families created through the Suitelet or in the UI with a special permission? | Nothing yet |
+| D-14 | Initial exchange rate threshold and watcher run time. | Closing P001-S06 |
+| D-16 | Maximum families per Suitelet submission (governance). | Measured in P001-S04 |
+
+## Risks
+Risks and findings live in [TESTS.md](../../TESTS.md), section Pricing matrix calculator.
