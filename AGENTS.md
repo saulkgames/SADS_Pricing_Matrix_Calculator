@@ -78,7 +78,8 @@ None. See WORKFLOW.md, section Naming.
 - Structural style: Ports and adapters (clean architecture level 2). Pure business rules in custom modules (SADS_CM_*) with no N/ imports, tested with Jest; thin entry points; NetSuite access only in adapters.
 
 ## Project rules
-None
+- Full-track commit reference is the plan ID, for example `P001 slice 2/3: <summary>`. `y` counts only the slices in the plan Slices table; candidates do not count. Temporary until WORKFLOW.md v0.2.
 
 ## Exceptions to common policies
-None. U-05 and U-06 allow no exception.
+- WORKFLOW.md v0.1, Fast-track condition 1: TESTS.md does not count toward the 2-file limit. Temporary until WORKFLOW.md v0.2.
+- U-05 and U-06 allow no exception.
