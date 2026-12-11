@@ -1,7 +1,7 @@
 # Sistema de actualizacon de precios
 
 ## What it is
-Pricing update system. NetSuite SuiteCloud (SDF) project with SuiteScript 2.1 and Jest tests. PENDING: purpose and boundaries.
+See Purpose and Boundaries in [AGENTS.md](AGENTS.md).
 
 ## Requirements
 NetSuite SuiteCloud (SDF) CLI. npm packages declared in package.json. PENDING: Node.js version.
