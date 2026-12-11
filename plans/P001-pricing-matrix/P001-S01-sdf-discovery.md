@@ -1,6 +1,7 @@
 # P001-S01: Discovery of existing pricing objects with SDF
 
 - Status: closed
+- Plan: [P001](plan-pmc.md)
 
 ## Objective
 Resolve the pending item field IDs and document every existing workflow, script and account feature that touches item prices, so the engine and processor can be designed on verified facts.

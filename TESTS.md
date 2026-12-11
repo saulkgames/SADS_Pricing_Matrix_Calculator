@@ -7,9 +7,9 @@ Rules: [WORKFLOW.md](WORKFLOW.md), section Tests.
 | --- | --- | --- | --- | --- | --- | --- |
 | F001 | Pricing matrix design v1 (approved 2026-12-10) | AGENTS.md: fill Purpose, Boundaries and Structural style; doc check passes | Ok | verify-docs.ps1: 20 checks, 0 failed; diff limited to AGENTS.md (3 lines) and TESTS.md (1 row); approved by user | 2026-12-10 | Claude |
 | F002 | Documentation audit 2026-12-11 | AGENTS.md: Commands, Sandbox account, Documentation map and Folder structure; STATUS.md: remove sandbox line; pre-commit hook passes | Ok | `git hook run pre-commit`: "verify-docs: 35 checks, 0 failed."; diff limited to AGENTS.md, STATUS.md and TESTS.md (1 row); approved by user | 2026-12-11 | Claude |
+| F003 | Documentation audit 2026-12-11 | P001-S01 file: add Plan link; TESTS.md: single P001 section heading with plan link; pre-commit hook passes | Ok | `git hook run pre-commit`: "verify-docs: 36 checks, 0 failed."; diff limited to the P001-S01 file (1 line) and TESTS.md (1 row, 1 heading); table columns and rows unchanged; approved by user | 2026-12-11 | Claude |
 
-## Pricing matrix calculator
-Plan: [P001](plans/P001-pricing-matrix/plan-pmc.md) Pricing matrix calculator
+## [P001](plans/P001-pricing-matrix/plan-pmc.md) Pricing matrix calculator
 
 ### Cases
 | ID | Slice | Case | Expected | Status | Result or evidence | Date | Run by |
