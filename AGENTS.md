@@ -50,8 +50,8 @@ Explicit approval: an affirmative reply to an action already described. It cover
 
 ## Project
 - Name: Sistema de actualizacon de precios
-- Purpose: PENDING: purpose of the project
-- Boundaries: PENDING: what this project is not
+- Purpose: Mass, traceable update of inventory item prices (stored price fields and price levels "Precio base" and "SUBSIDIARIAS") driven by Price Family and Margin Family changes made in a single Suitelet, and by USD exchange rate changes, with a processing queue and audit log.
+- Boundaries: Not a per-customer, discount or promotion pricing engine. Does not calculate taxes. Does not create items. Covers inventory items only. Does not recalculate prices on individual item edits.
 - Owner: Saul Angulo Dev Services
 - Stack: NetSuite SuiteCloud (SDF), SuiteScript 2.1, JavaScript, Jest
 - File threshold for splitting: 5
@@ -70,7 +70,7 @@ None. See WORKFLOW.md, section Naming.
 
 ## Architecture
 - Folder structure: PENDING: confirm folder structure. Observed: src/ (FileCabinet/, Objects/, deploy.xml, manifest.xml) and __tests__/ (sample-test.js).
-- Structural style: PENDING: structural style
+- Structural style: Ports and adapters (clean architecture level 2). Pure business rules in custom modules (SADS_CM_*) with no N/ imports, tested with Jest; thin entry points; NetSuite access only in adapters.
 
 ## Project rules
 None
