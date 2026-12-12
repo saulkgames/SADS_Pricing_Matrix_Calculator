@@ -97,11 +97,11 @@ New queue record `customrecord_sads_price_update`:
 | Slice | Title |
 | --- | --- |
 | [P001-S01](P001-S01-sdf-discovery.md) | Discovery of existing pricing objects with SDF |
+| [P001-S02](P001-S02-mr-vs-csv-spike.md) | Map/Reduce vs CSV import write spike |
 
 Candidate slices, written as files once the previous ones settle the unknowns:
 | Candidate | Result |
 | --- | --- |
-| P001-S02 | Map/Reduce vs CSV import spike on about 100 sandbox items; decides DEC-03. |
 | P001-S03 | Engine, queue record and processor: a manually created entry recalculates one family end to end in sandbox. |
 | P001-S04 | Suitelet with validations, preview, status view and retry. |
 | P001-S05 | Family lock: permissions plus guard User Event. |

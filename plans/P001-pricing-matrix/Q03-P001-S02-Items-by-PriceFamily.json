@@ -1,0 +1,632 @@
+[
+    {
+        "id_familia": 154,
+        "familia": "FAM 128 - PLACAS A-36 3/16'' a 1/2'' 4', 5' Rollo",
+        "articulos": 192
+    },
+    {
+        "id_familia": 96,
+        "familia": "FAM 085 -  PLACAS A-36 3/4\" A 2\"",
+        "articulos": 187
+    },
+    {
+        "id_familia": 56,
+        "familia": "FAM 058 -  COLD ROLLED RED 1/2\" HASTA 3\" 1018 Y 1045",
+        "articulos": 159
+    },
+    {
+        "id_familia": 65,
+        "familia": "FAM 068 -  PLACAS A-36 3/16\" A 5/8\"",
+        "articulos": 155
+    },
+    {
+        "id_familia": 66,
+        "familia": "FAM 066 - MATERIAL PLATAFORMA",
+        "articulos": 130
+    },
+    {
+        "id_familia": 58,
+        "familia": "FAM 060 -  COLD ROLLED PERFORADO 1 1/4\" HASTA 2 15/16\"",
+        "articulos": 102
+    },
+    {
+        "id_familia": 59,
+        "familia": "FAM 061 -  COLD ROLLED PERFORADO DE 3\" HASTA 6 1/4\"",
+        "articulos": 90
+    },
+    {
+        "id_familia": 138,
+        "familia": "FAM 116 - Bronce STD/C84400",
+        "articulos": 87
+    },
+    {
+        "id_familia": 24,
+        "familia": "FAM 024 -  PTR RECT 3 1/2\" A 6\" CAL. 9 AL 13, 3/16'' Y 1/4''",
+        "articulos": 78
+    },
+    {
+        "id_familia": 22,
+        "familia": "FAM 022 -  PERFIL NEGRO CAL. 18 Y 20",
+        "articulos": 75
+    },
+    {
+        "id_familia": 143,
+        "familia": "FAM 121 - CAMISA AIRMAN",
+        "articulos": 61
+    },
+    {
+        "id_familia": 81,
+        "familia": "FAM 048 -  LAMINA PINTRO R-101 C.26",
+        "articulos": 58
+    },
+    {
+        "id_familia": 23,
+        "familia": "FAM 023 -  PTR NEGRO CC  3/4\" A 3\" CAL. 9 AL 14",
+        "articulos": 57
+    },
+    {
+        "id_familia": 35,
+        "familia": "FAM 036 -  PERFIL GALVANIZADO C.20 Y 18 ",
+        "articulos": 56
+    },
+    {
+        "id_familia": 136,
+        "familia": "Policarbonato Procell 6mm 1.83m",
+        "articulos": 52
+    },
+    {
+        "id_familia": 78,
+        "familia": "FAM 045 -  LAMINA LOSASERO C.22",
+        "articulos": 47
+    },
+    {
+        "id_familia": 4,
+        "familia": "FAM 004 - SOLERA 1\" HASTA 6\"",
+        "articulos": 46
+    },
+    {
+        "id_familia": 25,
+        "familia": "FAM 025 -  PTR HSS HASTA 10\"",
+        "articulos": 45
+    },
+    {
+        "id_familia": 80,
+        "familia": "FAM 047 -  LAM GALV RN-100/35 C.24",
+        "articulos": 43
+    },
+    {
+        "id_familia": 85,
+        "familia": "FAM 052 -  VIGA IPR TIPO 1",
+        "articulos": 39
+    },
+    {
+        "id_familia": 135,
+        "familia": "Policarbonato Procell 6mm 1.22m",
+        "articulos": 38
+    },
+    {
+        "id_familia": 134,
+        "familia": "Policarbonato Procell 6mm 2.1m",
+        "articulos": 37
+    },
+    {
+        "id_familia": 147,
+        "familia": "FAM 125 - ZAPATO DS",
+        "articulos": 36
+    },
+    {
+        "id_familia": 32,
+        "familia": "FAM 033 -  TUBO NEGRO ESTRUCTURAL  1 1/4\" A 6\"",
+        "articulos": 35
+    },
+    {
+        "id_familia": 146,
+        "familia": "FAM 124 - CAMISA AIRMAN POLO",
+        "articulos": 35
+    },
+    {
+        "id_familia": 84,
+        "familia": "FAM 051 -  LAMINA GALV Z-ALUM R-101 C.26",
+        "articulos": 32
+    },
+    {
+        "id_familia": 13,
+        "familia": "FAM 013 -  CANAL TRAILERO",
+        "articulos": 29
+    },
+    {
+        "id_familia": 60,
+        "familia": "FAM 062 -  COLD ROLLED CUADRADO 1018",
+        "articulos": 29
+    },
+    {
+        "id_familia": 33,
+        "familia": "FAM 034 -  TUBO NEGRO ESTRUCTURAL 8\" HASTA 12\"",
+        "articulos": 29
+    },
+    {
+        "id_familia": 29,
+        "familia": "FAM 030 -  TUBO MOFLE 1\" HASTA 4\"",
+        "articulos": 27
+    },
+    {
+        "id_familia": 38,
+        "familia": "FAM 039 -  LAMINA GALVANIZADA R-72 C.26",
+        "articulos": 25
+    },
+    {
+        "id_familia": 57,
+        "familia": "FAM 059 -  COLD ROLLED RED 3 1/16\" HASTA 8\" 1018 Y 1045",
+        "articulos": 24
+    },
+    {
+        "id_familia": 75,
+        "familia": "FAM 041 - LAMINA R-72 PINTRO CAL. 26",
+        "articulos": 23
+    },
+    {
+        "id_familia": 26,
+        "familia": "FAM 026 -  PTR HSS 12\" EN ADELANTE",
+        "articulos": 23
+    },
+    {
+        "id_familia": 1,
+        "familia": "FAM 001 -  ANGULAR 2'' A 6''",
+        "articulos": 22
+    },
+    {
+        "id_familia": 111,
+        "familia": "FAM 100 -  LAMINA ACRILICA TRASLUCIDA R-72",
+        "articulos": 20
+    },
+    {
+        "id_familia": 6,
+        "familia": "FAM 006 - SOLERA LAMINADA 1/8\" Y 3/16\" 3/4\" HASTA 8\"",
+        "articulos": 20
+    },
+    {
+        "id_familia": 88,
+        "familia": "FAM 055 -  VIGA IPR TIPO 2 1/2",
+        "articulos": 20
+    },
+    {
+        "id_familia": 62,
+        "familia": "FAM 064 -  COLD ROLLED HEXAGONAL",
+        "articulos": 19
+    },
+    {
+        "id_familia": 61,
+        "familia": "FAM 063 -  COLD ROLLED CUADRADO 1045",
+        "articulos": 19
+    },
+    {
+        "id_familia": 64,
+        "familia": "FAM 067 -  PTR GALVANIZADO",
+        "articulos": 18
+    },
+    {
+        "id_familia": 36,
+        "familia": "FAM 037 -  TUBO PARA CERCA GALVANIZADO",
+        "articulos": 17
+    },
+    {
+        "id_familia": 82,
+        "familia": "FAM 049 -  LAMINA PINTRO RN-100/35 C.26",
+        "articulos": 17
+    },
+    {
+        "id_familia": 87,
+        "familia": "FAM 054 -  VIGA IPR TIPO 2",
+        "articulos": 17
+    },
+    {
+        "id_familia": 21,
+        "familia": "FAM 021 -  POLINES CC CAL. 10 AL 14",
+        "articulos": 17
+    },
+    {
+        "id_familia": 10,
+        "familia": "FAM 010 - REDONDOS CC",
+        "articulos": 17
+    },
+    {
+        "id_familia": 28,
+        "familia": "FAM 028 -  POLIN NEGRO CC CAL. 10 A1 13",
+        "articulos": 17
+    },
+    {
+        "id_familia": 114,
+        "familia": "FAM 102 - LAMINA GALVATEJA E-LIT",
+        "articulos": 17
+    },
+    {
+        "id_familia": 11,
+        "familia": "FAM 011 -  CANALES 3\" HASTA 8\"",
+        "articulos": 16
+    },
+    {
+        "id_familia": 72,
+        "familia": "FAM 074 - TUBO ESTRUCTURAL (RECUPERACION)",
+        "articulos": 14
+    },
+    {
+        "id_familia": 151,
+        "familia": "FAM 128 - SOLERA  ACERADA 1018",
+        "articulos": 14
+    },
+    {
+        "id_familia": 115,
+        "familia": "FAM 103 - TUBO NEGRO ESTRUCTURAL 14\" EN ADELANTE",
+        "articulos": 14
+    },
+    {
+        "id_familia": 145,
+        "familia": "FAM 123 - CAMISA ARIMAN MICRO & POP",
+        "articulos": 14
+    },
+    {
+        "id_familia": 91,
+        "familia": "FAM 080 -  LAMINA PINTRO R-101 C.24",
+        "articulos": 13
+    },
+    {
+        "id_familia": 108,
+        "familia": "FAM 097 -  COLD ROLLED RED 1/4\" A 7/16\" 1018 Y 1045",
+        "articulos": 13
+    },
+    {
+        "id_familia": 102,
+        "familia": "FAM 091 -  LAMINA NEGRA RF CAL 16 A 24 EN 4'",
+        "articulos": 13
+    },
+    {
+        "id_familia": 98,
+        "familia": "FAM 086 -  PLACAS 1045",
+        "articulos": 13
+    },
+    {
+        "id_familia": 8,
+        "familia": "FAM 008 -  SOLERA ACERADA 1045",
+        "articulos": 13
+    },
+    {
+        "id_familia": 89,
+        "familia": "FAM 078 -  LAMINA GALV RN-100/35 Z-ALUM C.26",
+        "articulos": 12
+    },
+    {
+        "id_familia": 152,
+        "familia": "Tableros",
+        "articulos": 12
+    },
+    {
+        "id_familia": 124,
+        "familia": "FAM 112 - ANGULAR 1'' A 1 3/4''",
+        "articulos": 11
+    },
+    {
+        "id_familia": 18,
+        "familia": "FAM 018 -  LAMINA NEGRA RF CAL 16 AL 24 EN 3'",
+        "articulos": 11
+    },
+    {
+        "id_familia": 119,
+        "familia": "FAM 107 -  LAMINA GALVATEJA VERDE/BLANCO C.26",
+        "articulos": 11
+    },
+    {
+        "id_familia": 71,
+        "familia": "FAM 073 -  VARILLA CORRUGADA",
+        "articulos": 10
+    },
+    {
+        "id_familia": 63,
+        "familia": "FAM 065 -  COLD ROLLED RECTIFICADO",
+        "articulos": 10
+    },
+    {
+        "id_familia": 15,
+        "familia": "FAM 015 -  LAMINA ANTIDERRAPANTE EN 3' CAL. 1/8\" A 1/4\"",
+        "articulos": 9
+    },
+    {
+        "id_familia": 122,
+        "familia": "FAM 110 - POLIN CAL. 10 Y 12 AR",
+        "articulos": 9
+    },
+    {
+        "id_familia": 76,
+        "familia": "FAM 043 -  LAMINA GALVATEJA PLUS",
+        "articulos": 9
+    },
+    {
+        "id_familia": 104,
+        "familia": "FAM 093 -  LAMINA ANTIDERRAPANTE CAL 1/8\" A 1/4\" EN 4'",
+        "articulos": 8
+    },
+    {
+        "id_familia": 137,
+        "familia": "Policabornato Celular  Amartillado 1.22m",
+        "articulos": 8
+    },
+    {
+        "id_familia": 12,
+        "familia": "FAM 012 -  VIGA IPS 4\" HASTA 8\"",
+        "articulos": 8
+    },
+    {
+        "id_familia": 37,
+        "familia": "FAM 038 -  LAMINA GALVANIZADO R-72 C.28",
+        "articulos": 8
+    },
+    {
+        "id_familia": 99,
+        "familia": "FAM 088 -  LAMINA NEGRA RC CAL. 8 AL 13 EN 4'",
+        "articulos": 8
+    },
+    {
+        "id_familia": 153,
+        "familia": "Tableros Galvanizados",
+        "articulos": 8
+    },
+    {
+        "id_familia": 86,
+        "familia": "FAM 053 -  VIGA IPR TIPO 0",
+        "articulos": 8
+    },
+    {
+        "id_familia": 17,
+        "familia": "FAM 017 -  LAMINA NEGRA RC CAL 8 AL 13 EN 3'",
+        "articulos": 8
+    },
+    {
+        "id_familia": 148,
+        "familia": "FAM 126 - ANGULAR 5/8\", 1/2\", 3/4\" A 12.20m",
+        "articulos": 7
+    },
+    {
+        "id_familia": 77,
+        "familia": "FAM 044 -  LAMINA LOSASERO C.24",
+        "articulos": 7
+    },
+    {
+        "id_familia": 113,
+        "familia": "FAM 101 - VIGA IPR TIPO 0 - 0 DOBLE CERO",
+        "articulos": 7
+    },
+    {
+        "id_familia": 110,
+        "familia": "FAM 099 -  SOLERA 12'' 1/4\" A 1\"",
+        "articulos": 7
+    },
+    {
+        "id_familia": 83,
+        "familia": "FAM 050 -  LAMINA PINTRO RN-100/35 C.24",
+        "articulos": 7
+    },
+    {
+        "id_familia": 74,
+        "familia": "FAM 029 - POLIN CAL.14 AR",
+        "articulos": 7
+    },
+    {
+        "id_familia": 9,
+        "familia": "FAM 009 -  CUADRADOS CC",
+        "articulos": 6
+    },
+    {
+        "id_familia": 140,
+        "familia": "FAM 118 - Bronce SAE660/C93200",
+        "articulos": 6
+    },
+    {
+        "id_familia": 109,
+        "familia": "FAM 098 -  PERFIL NEGRO CAL 16",
+        "articulos": 6
+    },
+    {
+        "id_familia": 120,
+        "familia": "FAM 108 - LAMINA GALV Z-ALUM R-101 C.24",
+        "articulos": 6
+    },
+    {
+        "id_familia": 121,
+        "familia": "FAM 109 - SOLERA 5/8'' A 1'' 3'' Y 4''",
+        "articulos": 6
+    },
+    {
+        "id_familia": 142,
+        "familia": "FAM 120 - Bronce SAE62/C90500",
+        "articulos": 6
+    },
+    {
+        "id_familia": 5,
+        "familia": "FAM 005 -  SOLERA 8\" 1/4\" HASTA 1\" GRUESO",
+        "articulos": 6
+    },
+    {
+        "id_familia": 34,
+        "familia": "FAM 035 -  PTR PINTADO 1\" HASTA 2\" CAL.14 CC",
+        "articulos": 6
+    },
+    {
+        "id_familia": 7,
+        "familia": "FAM 007 -  SOLERA 10\" 1/4\" A 1\" GRUESO",
+        "articulos": 6
+    },
+    {
+        "id_familia": 95,
+        "familia": "FAM 084 -  SOLERA LAMINADA 1/8\" Y 3/16\" 10\" HASTA 12\"",
+        "articulos": 5
+    },
+    {
+        "id_familia": 144,
+        "familia": "FAM 122 - CAMISA AIRMAN MEZCLILLA",
+        "articulos": 5
+    },
+    {
+        "id_familia": 97,
+        "familia": "FAM 087 -  PLACAS A-50",
+        "articulos": 5
+    },
+    {
+        "id_familia": 31,
+        "familia": "FAM 032 -  TUBO NEGRO ESTRUCTURAL 1/2\"  CED 30 Y 40",
+        "articulos": 5
+    },
+    {
+        "id_familia": 2,
+        "familia": "FAM 002 -  ANGULARES DESIGUALES",
+        "articulos": 5
+    },
+    {
+        "id_familia": 54,
+        "familia": "FAM 056 -  VIGA IPR TIPO  4",
+        "articulos": 4
+    },
+    {
+        "id_familia": 16,
+        "familia": "FAM 016 -  LAMINA ANTIDERRAPANTE CAL 14 EN 3'",
+        "articulos": 4
+    },
+    {
+        "id_familia": 106,
+        "familia": "FAM 095 -  LAMINA ANTIDERRAPANTE CAL. 14 EN 4'",
+        "articulos": 4
+    },
+    {
+        "id_familia": 117,
+        "familia": "FAM 105 - LAMINA GALV Z-ALUM R-101 C.28",
+        "articulos": 4
+    },
+    {
+        "id_familia": 73,
+        "familia": "FAM 075 - LAM R-72 Z-ALUM COMERC LIGERO",
+        "articulos": 4
+    },
+    {
+        "id_familia": 107,
+        "familia": "FAM 096 -  COLD ROLLED RED 1/8\" Y 3/16\" 1018 Y 1045",
+        "articulos": 4
+    },
+    {
+        "id_familia": 30,
+        "familia": "FAM 031 -  TUBO MOFLE 5/8\" Y 7/8\"",
+        "articulos": 4
+    },
+    {
+        "id_familia": 116,
+        "familia": "FAM 104 - CUADRADO TORCIDO",
+        "articulos": 3
+    },
+    {
+        "id_familia": 139,
+        "familia": "FAM 117 - Bronce SAE64/C93700",
+        "articulos": 3
+    },
+    {
+        "id_familia": 79,
+        "familia": "FAM 046 -  LAMINA LOSASERO C.20",
+        "articulos": 3
+    },
+    {
+        "id_familia": 39,
+        "familia": "FAM 040 -  LAMINA GALVANIZADA R-72 C.24",
+        "articulos": 3
+    },
+    {
+        "id_familia": 100,
+        "familia": "FAM 089 -  LAMINA NEGRA RC CAL 14 EN 3'",
+        "articulos": 3
+    },
+    {
+        "id_familia": 101,
+        "familia": "FAM 090 -  LAMINA NEGRA RC CAL. 14 EN 4'",
+        "articulos": 3
+    },
+    {
+        "id_familia": 19,
+        "familia": "FAM 019 -  CANAL \"U\" 12\"",
+        "articulos": 3
+    },
+    {
+        "id_familia": 103,
+        "familia": "FAM 092 -  LAMINA NEGRA RF CAL. 26",
+        "articulos": 3
+    },
+    {
+        "id_familia": 20,
+        "familia": "FAM 020 -  PERFIL NEGRO C-050 C.20 Y 18",
+        "articulos": 2
+    },
+    {
+        "id_familia": 105,
+        "familia": "FAM 094 -  LAMINA ANTIDERRAPANTE CAL. 12 EN 4'",
+        "articulos": 2
+    },
+    {
+        "id_familia": 55,
+        "familia": "FAM 057 -  VIGA IPR TIPO 3",
+        "articulos": 2
+    },
+    {
+        "id_familia": 14,
+        "familia": "FAM 014 -   VIGA IPS 3\"",
+        "articulos": 2
+    },
+    {
+        "id_familia": 118,
+        "familia": "FAM 106 - CANAL ''U'' 10''",
+        "articulos": 2
+    },
+    {
+        "id_familia": 92,
+        "familia": "FAM 081 -  SOLERA LAMINADA 1/4\"  1/2\" HASTA 1 1/4\"",
+        "articulos": 2
+    },
+    {
+        "id_familia": 93,
+        "familia": "FAM 082 -  SOLERA LAMINADA 1/8\" Y 3/16\" DE 1/2\"",
+        "articulos": 2
+    },
+    {
+        "id_familia": 3,
+        "familia": "FAM 003 -  \"T\" Y \"Z\" 1/8\" X 1\"",
+        "articulos": 1
+    },
+    {
+        "id_familia": 94,
+        "familia": "FAM 083 -  SOLERA LAMINADA 1/2\" CAL. 14",
+        "articulos": 1
+    },
+    {
+        "id_familia": 149,
+        "familia": "FAM127 - TURIA",
+        "articulos": 1
+    },
+    {
+        "id_familia": 41,
+        "familia": "FAMILIA 43",
+        "articulos": 1
+    },
+    {
+        "id_familia": 132,
+        "familia": "Bronces",
+        "articulos": 1
+    },
+    {
+        "id_familia": 123,
+        "familia": "FAM 111 - ANGULAR 1/8'' X 3/4''",
+        "articulos": 1
+    },
+    {
+        "id_familia": 27,
+        "familia": "FAM 027 -  POLIN GALVANIZADO CC",
+        "articulos": 1
+    },
+    {
+        "id_familia": 128,
+        "familia": "Pijas",
+        "articulos": 1
+    }
+]

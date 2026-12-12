@@ -1,5 +1,4 @@
 # AGENTS.md
-
 <!-- agents-core:start v0.1 -->
 ## Working policies
 
@@ -60,7 +59,7 @@ Explicit approval: an affirmative reply to an action already described. It cover
 - Sandbox account: auth ID Almetal_SB
 
 ## Naming conventions
-None. See WORKFLOW.md, section Naming.
+See WORKFLOW.md, section Naming.
 
 ## Commands
 | Action | Command | Status | Permission |

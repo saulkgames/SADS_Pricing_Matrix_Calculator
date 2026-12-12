@@ -22,6 +22,14 @@ Rules: [WORKFLOW.md](WORKFLOW.md), section Tests.
 | P001-S01-T04 | P001-S01 | Account features from config:import | Multiple Currencies, Quantity Pricing and Multiple Prices states recorded | Ok | features.xml: MULTICURRENCY, MULTPRICE, QUANTITYPRICING enabled; ADVANCEDPRICING disabled | 2026-12-10 | Claude |
 | P001-S01-T05 | P001-S01 | deploy.xml excludes imported reference objects; suitecloud project:validate | No reference object deployed; validation without errors | Ok | deploy.xml limited to `SuiteScripts/SADS_Pricing_Matrix_Calculator/*` and `Objects/SADS/*`; project:validate 15/15 steps passed. Not verified on a fresh clone (empty folders are not tracked) | 2026-12-10 | Claude |
 | P001-S01-T06 | P001-S01 | Reference case recomputed with confirmed fields | Same results to the cent | Ok | Python Decimal recompute with insurance = 1% of price with charges: 29,954.34; 32,293.40; 322.93; 32,616.33; 10,872.11; 43,488.50; 35,225.64. Limit: freight and handling taken as their total 2,339.06; per-kg rates and weight of the item were not available, so their split is verified in the P001-S03 reconciliation (P001-R02) | 2026-12-10 | Claude |
+| P001-S02-T01 | P001-S02 | Sample and snapshot | 100 distinct inventory item IDs (95 valid, 5 failure cases) in the sample query result and 100 rows in the snapshot | Pending | | | |
+| P001-S02-T02 | P001-S02 | Variant A (Map/Reduce): read-back of levels 1 and 6, first quantity break | 0 mismatches against snapshot + 0.25 among valid items reported as written | Pending | | | |
+| P001-S02-T03 | P001-S02 | Variant B (CSV import): read-back of levels 1 and 6, first quantity break | 0 mismatches against snapshot + 0.25 among valid items reported as written | Pending | | | |
+| P001-S02-T04 | P001-S02 | Failure cases in both variants | The 5 failure cases are reported failed by each variant, or the gap is written in Evidence | Pending | | | |
+| P001-S02-T05 | P001-S02 | Restore after the last run | 0 differences between levels 1 and 6 of the 100 items and the snapshot | Pending | | | |
+| P001-S02-T06 | P001-S02 | `suitecloud project:validate` with the `spike/` subfolder | No errors; whether `deploy.xml` `*` includes subfolders is recorded | Pending | | | |
+| P001-S02-T07 | P001-S02 | Evidence and decision | Per variant: time, items written and failed, failure reasons, side-effect fields; items per Price Family and extrapolation; DEC-03 in the plan with the deciding criterion; P001-R04 updated | Pending | | | |
+| P001-S02-T08 | P001-S02 | `git hook run pre-commit` | 0 failed | Pending | | | |
 
 ### Risks and findings
 | ID | Slice | Type | Statement | Basis | Consequence | Mitigation | Status |
