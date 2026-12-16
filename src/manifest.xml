@@ -9,6 +9,9 @@
         <objects>
             <object>custitem11</object>
             <object>custitem_alm_preciofinal_cargos</object>
+            <object>custitemalm_articulo_preciocotizacion</object>
+            <object>custitem_drt_ci_margen_para_venta</object>
+            <object>custform_331_5490848_152</object>
         </objects>
     </dependencies>
 </manifest>

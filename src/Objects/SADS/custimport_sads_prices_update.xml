@@ -1,4 +1,4 @@
-<savedcsvimport scriptid="custimportcustimport_sads_sample1">
+<savedcsvimport scriptid="custimport_sads_prices_update">
   <charencoding>UTF_8</charencoding>
   <columndelimiter>COMMA</columndelimiter>
   <datahandling>UPDATE</datahandling>
@@ -19,9 +19,9 @@
   <audience>
     <allemployees>F</allemployees>
     <allpartners>F</allpartners>
-    <allroles>F</allroles>
+    <allroles>T</allroles>
     <globaledit>F</globaledit>
-    <ispublic>F</ispublic>
+    <ispublic>T</ispublic>
     <roles></roles>
   </audience>
   <filemappings>
@@ -54,13 +54,51 @@
           <columnreference>
             <column>Item Pricing 1: Price Level</column>
             <file>INVENTORYITEM</file>
-            <type>NAME</type>
+            <type>INTERNAL_ID</type>
           </columnreference>
         </fieldmapping>
         <fieldmapping>
           <field>QUANTITY</field>
           <columnreference>
             <column>Item Pricing 1: Quantity</column>
+            <file>INVENTORYITEM</file>
+            <type>NAME</type>
+          </columnreference>
+        </fieldmapping>
+      </fieldmappings>
+    </recordmapping>
+    <recordmapping>
+      <line>1</line>
+      <record>INVENTORYITEM:BACKENDPRICING</record>
+      <fieldmappings>
+        <fieldmapping>
+          <field>CURRENCY</field>
+          <columnreference>
+            <column>Item Pricing 2: Price Currency</column>
+            <file>INVENTORYITEM</file>
+            <type>NAME</type>
+          </columnreference>
+        </fieldmapping>
+        <fieldmapping>
+          <field>PRICE</field>
+          <columnreference>
+            <column>Item Pricing 2: Price</column>
+            <file>INVENTORYITEM</file>
+            <type>NAME</type>
+          </columnreference>
+        </fieldmapping>
+        <fieldmapping>
+          <field>PRICELEVEL</field>
+          <columnreference>
+            <column>Item Pricing 2: Price Level</column>
+            <file>INVENTORYITEM</file>
+            <type>INTERNAL_ID</type>
+          </columnreference>
+        </fieldmapping>
+        <fieldmapping>
+          <field>QUANTITY</field>
+          <columnreference>
+            <column>Item Pricing 2: Quantity</column>
             <file>INVENTORYITEM</file>
             <type>NAME</type>
           </columnreference>
@@ -82,6 +120,14 @@
           <field>[scriptid=custitem_alm_preciofinal_cargos]</field>
           <columnreference>
             <column>custitem_alm_preciofinal_cargos</column>
+            <file>INVENTORYITEM</file>
+            <type>NAME</type>
+          </columnreference>
+        </fieldmapping>
+        <fieldmapping>
+          <field>[scriptid=custitem_drt_ci_margen_para_venta]</field>
+          <columnreference>
+            <column>custitem_drt_ci_margen_para_venta</column>
             <file>INVENTORYITEM</file>
             <type>NAME</type>
           </columnreference>

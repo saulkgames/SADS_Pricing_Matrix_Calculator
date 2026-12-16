@@ -26,7 +26,7 @@ Update inventory item prices in bulk and with traceability from a single Suitele
 | --- | --- |
 | DEC-01 | Own engine computes and writes all stored price fields and price levels; it does not rely on the existing workflow or script. |
 | DEC-02 | The Suitelet is the only trigger for bulk updates. Individual item edits follow DEC-17. |
-| DEC-03 | Write mechanism decided by a feasibility spike (P001-S02; user, 2026-12-15): the scripted CSV import if it can be automated end to end, Map/Reduce if its automation fails at any point. It is not a ranking of the two. |
+| DEC-03 | Write mechanism decided by a feasibility spike (P001-S02; user, 2026-12-15): the scripted CSV import if it can be automated end to end, Map/Reduce if its automation fails at any point. It is not a ranking of the two. Decided 2026-12-16 (user): the scripted CSV import. Gates (a) to (c) of the spike held and gate (d) held through the read-back (Q26); variant A did not run. Evidence: [P001-S02](P001-S02-mr-vs-csv-spike.md) Map/Reduce vs CSV import write spike, section Evidence. |
 | DEC-04 | Lock applies to the Price Family and Margin Family records only. |
 | DEC-05 | An exchange rate change queues a recalculation automatically (daily Scheduled script). |
 | DEC-06 | Conversion currency: US Dollar (id 2). Base currency: MXN (id 1). |
@@ -77,10 +77,27 @@ Architecture level 2 (ports and adapters): several script types share the same r
 ## Data model
 Verified (query results and imported objects in `src/Objects/CustomRecs/`):
 - Price levels 1 "Precio base" and 6 "SUBSIDIARIAS"; currencies MXN (1) and US Dollar (2).
-- Price Family: `customrecord_pfp_famprecios` ("DRT- Familia de precios"); base price `custrecord_drt_ci_f_precio` (Currency); spot price `custrecord_drt_ci_f_precio_spot` (Float); quote unit `custrecord_alm_unidaddecotizacion_fam` (list `customlist_alm_lista_unidadcotizacion`); flag `custrecord_drt_ci_f_actualiazcion` (Checkbox "Actualizar Articulo").
+- Price Family: `customrecord_pfp_famprecios` ("DRT- Familia de precios"); base price `custrecord_drt_ci_f_precio` (Currency, label "Precio Base de Calculo"); spot price `custrecord_drt_ci_f_precio_spot` (Float); quote unit `custrecord_alm_unidaddecotizacion_fam` (list `customlist_alm_lista_unidadcotizacion`); flag `custrecord_drt_ci_f_actualiazcion` (Checkbox "Actualizar Articulo").
 - Margin Family: `customrecord_pfp_fammargenes_` ("DRT CI - Familia de margenes"); margin `custrecord_drt_ci_m_margen` (Float); flag `custrecord_drt_ci_m_actualizacion` (Checkbox "Actualizar Articulo").
 - Writers found in the sandbox (P001-S02 research, imported objects): the scheduled workflows 48 and 49 write `custitem11` and `custitem_alm_preciofinal_cargos` from formula fields; the user event `customscript_drt_item_ue` sets level 1 = `custitem11` and level 6 = `custitem_alm_preciofinal_cargos` x 1.05 (P001-F08, P001-F09). The formula fields have `storevalue` F and cannot be written by a CSV import; only stored fields and price levels can (P001-F10).
 - Item fields: resolved from imported XML in [P001-S01](P001-S01-sdf-discovery.md) Discovery of existing pricing objects with SDF, section Evidence. Inputs: `custitem_pfp_famprecios_`, `custitem_pfp_fammargenes_`, `custitem_moneda_cotizacion`, `custitem_alm_articulo_conversionunidad`, `custitem_drt_ci_precio_teorico`, `custitem_cargofijo_flete`, `custitem_drt_ci_flete`, `custitem_alm_cargofijo_maniobra`, `custitem_drt_ci_maniobras`, `custitem_drt_ci_cargo_seguro`, `custitem26`.
+
+### Price chain: item fields sourced from the families
+Verified in the field XML under `src/Objects/Reference/itemcustomfield/` and `src/Objects/CustomRecs/`, except where marked.
+
+| Item field | Label | Sourced from | Stored |
+| --- | --- | --- | --- |
+| `custitemalm_articulo_preciocotizacion` | Precio de cotizacion | `custrecord_drt_ci_f_precio` of the Price Family, through `custitem_pfp_famprecios_` | Yes |
+| `custitem_drt_ci_margen_para_venta` | Margen para venta | `custrecord_drt_ci_m_margen` of the Margin Family, through `custitem_pfp_fammargenes_` | Yes |
+| `custitem_drt_ci_precio_spot_in` | Precio Spot | `custrecord_drt_ci_f_precio_spot` of the Price Family, through `custitem_pfp_famprecios_` | No |
+| `custitem_drt_ci_exchangerate` | Tipo de cambio a moneda base | Exchange rate of the currency in `custitem_moneda_cotizacion` | No |
+
+- The Suitelet edits `custrecord_drt_ci_f_precio` ("Precio Base de Calculo") on the Price Family and `custrecord_drt_ci_m_margen` ("Margen") on the Margin Family. The quote price of the items follows the Price Family through sourcing (user, 2026-12-16).
+- Sourcing refreshes the stored item values only when the item record is opened, not when the family changes (user, 2026-12-16). The processor therefore writes the quote price and the margin on every affected item (RN-08), and the CSV carries both fields.
+- The checkbox "Actualizar Articulo" on both families belongs to a previous development and has no function. The project does not use it unless a later decision gives it one (user, 2026-12-16).
+- `custitem_alm_articulo_conversionunidad` is filled manually and is an input of RN-02. `custitemalm_articulo_unidadcotizacion` is filled manually and is informational; it is not part of the calculation (user, 2026-12-16). The user believes it may be sourced from the Price Family; its field XML shows no sourcing. PENDING: confirm.
+- `custitem_alm_articulo_basedelcalculo` ("BASE DEl CALCULO (MXN)") is a formula field and informational: nothing copies it. It is the base that is multiplied by the unit conversion to obtain the unit base price `custitem_alm_preciounitario_base` (user, 2026-12-16).
+- PENDING: relation between the stored item field `custitem_drt_ci_precio_spot` (label "Precio Base de Calculo") and the family field with the same label.
 
 New queue record `customrecord_sads_price_update`:
 | Field | Type | Rule |
@@ -105,7 +122,7 @@ New queue record `customrecord_sads_price_update`:
 Candidate slices, written as files once the previous ones settle the unknowns:
 | Candidate | Result |
 | --- | --- |
-| P001-S03 | Engine, queue record and processor: a manually created entry recalculates one family end to end in sandbox. |
+| P001-S03 | Engine, queue record and processor. When the Price Family value `custrecord_drt_ci_f_precio` or the Margin Family value `custrecord_drt_ci_m_margen` changes, the processor reads for each item of that family every stored input of RN-01 to RN-04 and the new family values, recomputes RN-01 to RN-10 at run time, builds the CSV and writes the stored fields of RN-08 (including the quote price and the margin, which sourcing does not refresh on its own) and price levels 1 and 6 (RN-07). A manually created entry recalculates one family end to end in sandbox. |
 | P001-S04 | Suitelet with validations, preview, status view and retry. |
 | P001-S05 | Family lock: permissions plus guard User Event. |
 | P001-S06 | Exchange rate watcher. |

@@ -1,0 +1,1002 @@
+[
+    {
+        "id": 1486,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 336.5,
+        "precio_sin_margen_almacenado": 245.67,
+        "nivel_1": 336.50000000000006,
+        "nivel_6": 265.32,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 1512,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 801.75,
+        "precio_sin_margen_almacenado": 585.17,
+        "nivel_1": 801.7499999999999,
+        "nivel_6": 631.98,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 1541,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2542,
+        "precio_sin_margen_almacenado": 1906.43,
+        "nivel_1": 2542,
+        "nivel_6": 2058.94,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 1545,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2131.75,
+        "precio_sin_margen_almacenado": 1598.74,
+        "nivel_1": 2131.75,
+        "nivel_6": 1726.64,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 1546,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1590.75,
+        "precio_sin_margen_almacenado": 1192.97,
+        "nivel_1": 1590.7500000000002,
+        "nivel_6": 1288.41,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 1549,
+        "precio_cotizacion": 19.5,
+        "margen": 40,
+        "precio_final_almacenado": 653.75,
+        "precio_sin_margen_almacenado": 392.21,
+        "nivel_1": 653.75,
+        "nivel_6": 423.59,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 1554,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2078.25,
+        "precio_sin_margen_almacenado": 1558.59,
+        "nivel_1": 2078.25,
+        "nivel_6": 1683.2800000000002,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 1555,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 4076.75,
+        "precio_sin_margen_almacenado": 3057.59,
+        "nivel_1": 4076.75,
+        "nivel_6": 3302.2,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 1556,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2008.5,
+        "precio_sin_margen_almacenado": 1506.36,
+        "nivel_1": 2008.4999999999998,
+        "nivel_6": 1626.87,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 8904,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 3188.5,
+        "precio_sin_margen_almacenado": 2391.29,
+        "nivel_1": 3188.5,
+        "nivel_6": 2582.5900000000006,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10447,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 6274,
+        "precio_sin_margen_almacenado": 4705.5,
+        "nivel_1": 6274,
+        "nivel_6": 5081.94,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10547,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 12553.25,
+        "precio_sin_margen_almacenado": 10042.52,
+        "nivel_1": 12553.25,
+        "nivel_6": 10845.92,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10548,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 14818.75,
+        "precio_sin_margen_almacenado": 11855.02,
+        "nivel_1": 14818.75,
+        "nivel_6": 12803.42,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10549,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 17095,
+        "precio_sin_margen_almacenado": 13675.9,
+        "nivel_1": 17095,
+        "nivel_6": 14769.97,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10556,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 33050,
+        "precio_sin_margen_almacenado": 26439.86,
+        "nivel_1": 33050,
+        "nivel_6": 28555.05,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10558,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 8160.75,
+        "precio_sin_margen_almacenado": 6528.49,
+        "nivel_1": 8160.75,
+        "nivel_6": 7050.77,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10559,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 9113.5,
+        "precio_sin_margen_almacenado": 7290.78,
+        "nivel_1": 9113.5,
+        "nivel_6": 7874.04,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10560,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 11040.25,
+        "precio_sin_margen_almacenado": 8832.2,
+        "nivel_1": 11040.25,
+        "nivel_6": 9538.78,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10561,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 12559.75,
+        "precio_sin_margen_almacenado": 10047.71,
+        "nivel_1": 12559.75,
+        "nivel_6": 10851.53,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10562,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 14818.75,
+        "precio_sin_margen_almacenado": 11855.02,
+        "nivel_1": 14818.75,
+        "nivel_6": 12803.42,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10563,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 17294,
+        "precio_sin_margen_almacenado": 13835.09,
+        "nivel_1": 17294,
+        "nivel_6": 14941.9,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10564,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 19988,
+        "precio_sin_margen_almacenado": 15990.41,
+        "nivel_1": 19988,
+        "nivel_6": 17269.64,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10565,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 22821.5,
+        "precio_sin_margen_almacenado": 18257.22,
+        "nivel_1": 22821.5,
+        "nivel_6": 19717.8,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10566,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 25693.75,
+        "precio_sin_margen_almacenado": 20554.89,
+        "nivel_1": 25693.75,
+        "nivel_6": 22199.28,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10567,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 28491.5,
+        "precio_sin_margen_almacenado": 22793.08,
+        "nivel_1": 28491.5,
+        "nivel_6": 24616.53,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10571,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 12521.75,
+        "precio_sin_margen_almacenado": 10017.32,
+        "nivel_1": 12521.75,
+        "nivel_6": 10818.71,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10572,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 14845.75,
+        "precio_sin_margen_almacenado": 11876.62,
+        "nivel_1": 14845.75,
+        "nivel_6": 12826.75,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10573,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 17095.25,
+        "precio_sin_margen_almacenado": 13676.14,
+        "nivel_1": 17095.25,
+        "nivel_6": 14770.23,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10574,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 19459.5,
+        "precio_sin_margen_almacenado": 15567.58,
+        "nivel_1": 19459.5,
+        "nivel_6": 16812.99,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10575,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 21739.5,
+        "precio_sin_margen_almacenado": 17391.54,
+        "nivel_1": 21739.5,
+        "nivel_6": 18782.86,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10576,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 24545,
+        "precio_sin_margen_almacenado": 19635.92,
+        "nivel_1": 24545,
+        "nivel_6": 21206.79,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10577,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 27352,
+        "precio_sin_margen_almacenado": 21881.65,
+        "nivel_1": 27352,
+        "nivel_6": 23632.18,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10578,
+        "precio_cotizacion": 22.99,
+        "margen": 20,
+        "precio_final_almacenado": 30211.75,
+        "precio_sin_margen_almacenado": 24169.29,
+        "nivel_1": 30211.75,
+        "nivel_6": 26102.83,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 10690,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1404.75,
+        "precio_sin_margen_almacenado": 1053.54,
+        "nivel_1": 1404.75,
+        "nivel_6": 1137.82,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11203,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 932.75,
+        "precio_sin_margen_almacenado": 699.56,
+        "nivel_1": 932.75,
+        "nivel_6": 755.52,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11205,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1411.75,
+        "precio_sin_margen_almacenado": 1058.72,
+        "nivel_1": 1411.75,
+        "nivel_6": 1143.42,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11206,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1164.5,
+        "precio_sin_margen_almacenado": 873.31,
+        "nivel_1": 1164.5,
+        "nivel_6": 943.17,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11217,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1855.75,
+        "precio_sin_margen_almacenado": 1391.76,
+        "nivel_1": 1855.75,
+        "nivel_6": 1503.1,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11218,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1464.25,
+        "precio_sin_margen_almacenado": 1098.22,
+        "nivel_1": 1464.25,
+        "nivel_6": 1186.08,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11224,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1560.25,
+        "precio_sin_margen_almacenado": 1170.08,
+        "nivel_1": 1560.25,
+        "nivel_6": 1263.69,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11228,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1439.25,
+        "precio_sin_margen_almacenado": 1079.44,
+        "nivel_1": 1439.25,
+        "nivel_6": 1165.8,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11229,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2300,
+        "precio_sin_margen_almacenado": 1725.02,
+        "nivel_1": 2300,
+        "nivel_6": 1863.02,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11230,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1797.75,
+        "precio_sin_margen_almacenado": 1348.37,
+        "nivel_1": 1797.75,
+        "nivel_6": 1456.24,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11232,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2131.5,
+        "precio_sin_margen_almacenado": 1598.53,
+        "nivel_1": 2131.5,
+        "nivel_6": 1726.41,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11233,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1609,
+        "precio_sin_margen_almacenado": 1206.79,
+        "nivel_1": 1609,
+        "nivel_6": 1303.33,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11234,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1380,
+        "precio_sin_margen_almacenado": 1034.97,
+        "nivel_1": 1380,
+        "nivel_6": 1117.77,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11236,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2744,
+        "precio_sin_margen_almacenado": 2058.03,
+        "nivel_1": 2744,
+        "nivel_6": 2222.67,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11238,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1305.75,
+        "precio_sin_margen_almacenado": 979.28,
+        "nivel_1": 1305.75,
+        "nivel_6": 1057.62,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11239,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1609,
+        "precio_sin_margen_almacenado": 1206.79,
+        "nivel_1": 1609,
+        "nivel_6": 1303.33,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11240,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1380,
+        "precio_sin_margen_almacenado": 1034.97,
+        "nivel_1": 1380,
+        "nivel_6": 1117.77,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11241,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 894.75,
+        "precio_sin_margen_almacenado": 671.07,
+        "nivel_1": 894.75,
+        "nivel_6": 724.76,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11242,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1701.25,
+        "precio_sin_margen_almacenado": 1275.85,
+        "nivel_1": 1701.25,
+        "nivel_6": 1377.92,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11243,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2744.5,
+        "precio_sin_margen_almacenado": 2058.26,
+        "nivel_1": 2744.5,
+        "nivel_6": 2222.92,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11245,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2131.75,
+        "precio_sin_margen_almacenado": 1598.74,
+        "nivel_1": 2131.75,
+        "nivel_6": 1726.64,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11246,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1777.25,
+        "precio_sin_margen_almacenado": 1332.82,
+        "nivel_1": 1777.25,
+        "nivel_6": 1439.45,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11247,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1590.75,
+        "precio_sin_margen_almacenado": 1192.97,
+        "nivel_1": 1590.75,
+        "nivel_6": 1288.41,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11248,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1024.25,
+        "precio_sin_margen_almacenado": 768.2,
+        "nivel_1": 1024.25,
+        "nivel_6": 829.66,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11249,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1963,
+        "precio_sin_margen_almacenado": 1472.25,
+        "nivel_1": 1963,
+        "nivel_6": 1590.03,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11250,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 698,
+        "precio_sin_margen_almacenado": 523.44,
+        "nivel_1": 698,
+        "nivel_6": 565.32,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11251,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 3188.5,
+        "precio_sin_margen_almacenado": 2391.29,
+        "nivel_1": 3188.5,
+        "nivel_6": 2582.59,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11253,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2465.25,
+        "precio_sin_margen_almacenado": 1848.9,
+        "nivel_1": 2465.25,
+        "nivel_6": 1996.81,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11254,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 3632.5,
+        "precio_sin_margen_almacenado": 2724.33,
+        "nivel_1": 3632.5,
+        "nivel_6": 2942.28,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11255,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2131.75,
+        "precio_sin_margen_almacenado": 1598.74,
+        "nivel_1": 2131.75,
+        "nivel_6": 1726.64,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11256,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1590.75,
+        "precio_sin_margen_almacenado": 1192.97,
+        "nivel_1": 1590.75,
+        "nivel_6": 1288.41,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11257,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 3188.5,
+        "precio_sin_margen_almacenado": 2391.29,
+        "nivel_1": 3188.5,
+        "nivel_6": 2582.59,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11258,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1590.75,
+        "precio_sin_margen_almacenado": 1192.97,
+        "nivel_1": 1590.75,
+        "nivel_6": 1288.41,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11259,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1041.5,
+        "precio_sin_margen_almacenado": 781.15,
+        "nivel_1": 1041.5,
+        "nivel_6": 843.64,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11261,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 3188.5,
+        "precio_sin_margen_almacenado": 2391.29,
+        "nivel_1": 3188.5,
+        "nivel_6": 2582.59,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11262,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2463.75,
+        "precio_sin_margen_almacenado": 1847.81,
+        "nivel_1": 2463.75,
+        "nivel_6": 1995.63,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11263,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2008.5,
+        "precio_sin_margen_almacenado": 1506.36,
+        "nivel_1": 2008.5,
+        "nivel_6": 1626.87,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11264,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 4076.75,
+        "precio_sin_margen_almacenado": 3057.59,
+        "nivel_1": 4076.75,
+        "nivel_6": 3302.2,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11265,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 3134,
+        "precio_sin_margen_almacenado": 2350.5,
+        "nivel_1": 3134,
+        "nivel_6": 2538.54,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11508,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 4076.5,
+        "precio_sin_margen_almacenado": 3057.37,
+        "nivel_1": 4076.5,
+        "nivel_6": 3301.96,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11606,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1171,
+        "precio_sin_margen_almacenado": 878.27,
+        "nivel_1": 1171,
+        "nivel_6": 948.53,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11607,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 763.5,
+        "precio_sin_margen_almacenado": 572.65,
+        "nivel_1": 763.5,
+        "nivel_6": 618.46,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 11608,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2302.75,
+        "precio_sin_margen_almacenado": 1726.95,
+        "nivel_1": 2302.75,
+        "nivel_6": 1865.11,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12389,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1798.25,
+        "precio_sin_margen_almacenado": 1348.59,
+        "nivel_1": 1798.25,
+        "nivel_6": 1456.48,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12393,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2463.75,
+        "precio_sin_margen_almacenado": 1847.81,
+        "nivel_1": 2463.75,
+        "nivel_6": 1995.63,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12469,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 1799.5,
+        "precio_sin_margen_almacenado": 1349.66,
+        "nivel_1": 1799.5,
+        "nivel_6": 1457.63,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12568,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 580.25,
+        "precio_sin_margen_almacenado": 423.51,
+        "nivel_1": 580.25,
+        "nivel_6": 457.39,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12678,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1637.75,
+        "precio_sin_margen_almacenado": 1195.55,
+        "nivel_1": 1637.75,
+        "nivel_6": 1291.19,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12679,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1095.25,
+        "precio_sin_margen_almacenado": 799.49,
+        "nivel_1": 1095.25,
+        "nivel_6": 863.45,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12680,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 459.75,
+        "precio_sin_margen_almacenado": 335.66,
+        "nivel_1": 459.75,
+        "nivel_6": 362.51,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12687,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1409.75,
+        "precio_sin_margen_almacenado": 1029.15,
+        "nivel_1": 1409.75,
+        "nivel_6": 1111.48,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12696,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 752.25,
+        "precio_sin_margen_almacenado": 549.12,
+        "nivel_1": 752.25,
+        "nivel_6": 593.05,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12776,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 953.25,
+        "precio_sin_margen_almacenado": 695.9,
+        "nivel_1": 953.25,
+        "nivel_6": 751.57,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12816,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1181.5,
+        "precio_sin_margen_almacenado": 862.52,
+        "nivel_1": 1181.5,
+        "nivel_6": 931.52,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12818,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1095,
+        "precio_sin_margen_almacenado": 799.27,
+        "nivel_1": 1095,
+        "nivel_6": 863.21,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12826,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 752.5,
+        "precio_sin_margen_almacenado": 549.35,
+        "nivel_1": 752.5,
+        "nivel_6": 593.3,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12829,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1183,
+        "precio_sin_margen_almacenado": 863.6,
+        "nivel_1": 1183,
+        "nivel_6": 932.69,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12896,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 725.25,
+        "precio_sin_margen_almacenado": 529.48,
+        "nivel_1": 725.25,
+        "nivel_6": 571.84,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12913,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 2094.25,
+        "precio_sin_margen_almacenado": 1528.8,
+        "nivel_1": 2094.25,
+        "nivel_6": 1651.1,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12918,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1480,
+        "precio_sin_margen_almacenado": 1080.36,
+        "nivel_1": 1480,
+        "nivel_6": 1166.79,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12922,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1638.25,
+        "precio_sin_margen_almacenado": 1195.99,
+        "nivel_1": 1638.25,
+        "nivel_6": 1291.67,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12940,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 913,
+        "precio_sin_margen_almacenado": 666.55,
+        "nivel_1": 913,
+        "nivel_6": 719.87,
+        "lastmodifieddate": "16/12/2026"
+    },
+    {
+        "id": 12965,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 1266.5,
+        "precio_sin_margen_almacenado": 924.43,
+        "nivel_1": 1266.34,
+        "nivel_6": 970.6515,
+        "lastmodifieddate": "15/12/2026"
+    },
+    {
+        "id": 12967,
+        "precio_cotizacion": 19.5,
+        "margen": 27,
+        "precio_final_almacenado": 923.5,
+        "precio_sin_margen_almacenado": 674.06,
+        "nivel_1": 923.37,
+        "nivel_6": 707.763,
+        "lastmodifieddate": "15/12/2026"
+    },
+    {
+        "id": 13833,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 4083.25,
+        "precio_sin_margen_almacenado": 3062.29,
+        "nivel_1": 4083.05,
+        "nivel_6": 3215.4045,
+        "lastmodifieddate": "15/12/2026"
+    },
+    {
+        "id": 14267,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2038.25,
+        "precio_sin_margen_almacenado": 1528.55,
+        "nivel_1": 2038.07,
+        "nivel_6": 1604.9775,
+        "lastmodifieddate": "15/12/2026"
+    },
+    {
+        "id": 39405,
+        "precio_cotizacion": 19.5,
+        "margen": 25,
+        "precio_final_almacenado": 2041.75,
+        "precio_sin_margen_almacenado": 1531.15,
+        "nivel_1": 2041.53,
+        "nivel_6": 1607.7075,
+        "lastmodifieddate": "15/12/2026"
+    }
+]

@@ -56,7 +56,7 @@ Explicit approval: an affirmative reply to an action already described. It cover
 - Stack: NetSuite SuiteCloud (SDF), SuiteScript 2.1, JavaScript, Jest
 - File threshold for splitting: 5
 - Test evidence location: "Result or evidence" column of TESTS.md
-- Sandbox account: auth ID Almetal_SB
+- Sandbox account: auth ID Almetal_SB on the usual workstation. `project.json` is not tracked by git, and its `defaultAuthId` can differ on another machine. On any machine, use the `defaultAuthId` already in that machine's `project.json`; do not change it. Run `suitecloud project:validate` from the project root so it takes that auth ID.
 
 ## Naming conventions
 See WORKFLOW.md, section Naming.
