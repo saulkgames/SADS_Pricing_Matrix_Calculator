@@ -118,7 +118,7 @@ GROUP BY custitem_pfp_famprecios_, BUILTIN.DF(custitem_pfp_famprecios_)
 ORDER BY articulos DESC 
 ```
 ### Results:
-En [Q3-P001-S02](../Q03-P001-S02-Items-by-PriceFamily.json). Mas de 600 lineas
+En [Q3-P001-S02](Q03-P001-S02-Items-by-PriceFamily.json). Mas de 600 lineas
 
 ## Q4 - Show 100 items whit original values:
 ```SQL
@@ -147,4 +147,4 @@ SELECT * FROM (
     WHERE ROWNUM <= 100
 ```
 ### ### Results:
-En [Q4-P001-S02](../Q04-P001-S02-100items-Sample.json). Mas de 1000 lineas
+En [Q4-P001-S02](Q04-P001-S02-100items-Sample.json). Mas de 1000 lineas

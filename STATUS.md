@@ -1,11 +1,12 @@
 # Status
-Updated: 2026-12-11
+Updated: 2026-12-15
 
 ## Current state
-- Active slice: [P001-S02](plans/P001-pricing-matrix/P001-S02-mr-vs-csv-spike.md) Map/Reduce vs CSV import write spike. Objective: Measure on a sandbox sample of 100 inventory items how a Map/Reduce script and a scripted CSV import each write price levels 1 and 6, so DEC-03 is decided on evidence.
+- Active slice: [P001-S02](plans/P001-pricing-matrix/P001-S02-mr-vs-csv-spike.md) Map/Reduce vs CSV import write spike. Objective: Determine on a sandbox sample of 100 inventory items whether a scripted CSV import can write the stored price fields `custitem11` and `custitem_alm_preciofinal_cargos` and price levels 1 and 6 fully automated, and fall back to a Map/Reduce write if it cannot, so DEC-03 is decided on evidence.
 
 ## Next step
-The user runs the four read-only SuiteQL queries given in chat (itemprice columns, eligible count, count per Price Family, 100-item sample with snapshot values) and pastes the results; then record the sample in the slice Evidence and build variant A.
+User: (1) re-author the saved import in the sandbox UI as the slice Includes describes and tell the agent; (2) deactivate in the sandbox UI workflows 48, 49 and `customworkflow_alm_precios_a_centesimas`, and the deployments of `customscript_drt_item_ue`; (3) approve the deletion of the 7 files created in `src/Objects/SADS/` for the dropped dependency route; (4) answer Q26 and Q27 of `plans/P001-pricing-matrix/evidence/P001-S02-gap-research.md`.
+Agent, after (1): run `suitecloud object:import` for the saved import (A-07), then build the CSV generator and its row validator on top of `SADS_CM_spike_price_rules.js`.
 
 ## Blockers
 None

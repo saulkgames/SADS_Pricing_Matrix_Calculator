@@ -1,4 +1,14 @@
 <manifest projecttype="ACCOUNTCUSTOMIZATION">
     <projectname>SADS_Pricing_Matrix_Calculator</projectname>
     <frameworkversion>1.0</frameworkversion>
+    <dependencies>
+        <features>
+            <feature required="true">SERVERSIDESCRIPTING</feature>
+            <feature required="true">INVENTORY</feature>
+        </features>
+        <objects>
+            <object>custitem11</object>
+            <object>custitem_alm_preciofinal_cargos</object>
+        </objects>
+    </dependencies>
 </manifest>

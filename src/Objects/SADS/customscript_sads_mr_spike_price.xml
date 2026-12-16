@@ -1,0 +1,55 @@
+<mapreducescript scriptid="customscript_sads_mr_spike_price">
+  <description>P001-S02 spike, variant A. Read-only probe of item pricing sublists.</description>
+  <isinactive>F</isinactive>
+  <name>SADS MR Spike Price</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <scriptfile>[/SuiteScripts/SADS_Pricing_Matrix_Calculator/spike/SADS_MR_spike_price.js]</scriptfile>
+  <scriptcustomfields>
+    <scriptcustomfield scriptid="custscript_sads_spike_mode">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultvalue>probe</defaultvalue>
+      <description>Only "probe" (read-only) is implemented.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Spike Mode</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>F</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_spike_item_ids">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <description>Item internal IDs separated by commas, at most 20.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Spike Item IDs</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>F</storevalue>
+    </scriptcustomfield>
+  </scriptcustomfields>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_sads_mr_spike_price">
+      <buffersize>1</buffersize>
+      <concurrencylimit>1</concurrencylimit>
+      <custscript_sads_spike_item_ids>1486,1512,1541</custscript_sads_spike_item_ids>
+      <custscript_sads_spike_mode>probe</custscript_sads_spike_mode>
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <queueallstagesatonce>T</queueallstagesatonce>
+      <runasrole>ADMINISTRATOR</runasrole>
+      <status>NOTSCHEDULED</status>
+      <title>SADS MR Spike Price (probe)</title>
+      <yieldaftermins>60</yieldaftermins>
+    </scriptdeployment>
+  </scriptdeployments>
+</mapreducescript>
