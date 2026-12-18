@@ -1,16 +1,16 @@
 # Status
-Updated: 2026-12-16
+Updated: 2026-12-17
 
 ## Current state
 - Active slice: None
 
 ## Next step
-User: (1) decide the next slice of P001 (the candidates are in the plan file); (2) approve the deletion of the 7 files created in `src/Objects/SADS/` for the dropped dependency route.
-Agent, after (1): write that slice file with status proposed and ask for approval.
+User: confirm that P001-S03 starts first and provide the 4 to 6 items with their input values and the results shown by the item form (one in USD, one with non-zero percentages).
+Agent, on confirmation: set P001-S03 in-progress, write it as active here, add its test cases to TESTS.md and build it.
 
 ## Blockers
-None
+- P001-S03 needs the 4 to 6 items to fix the rounding rule and reconcile to the cent (audit gap 2).
 
 ## Unverified
 - `suitecloud project:validate` on a fresh clone: `deploy.xml` paths point to folders git does not track.
-- Whether a script can read the CSV import job message, percent complete and response CSV (goes to P001-S03).
+- Whether a script can read the CSV import job message, percent complete and response CSV (P001-S04 gate (b)).
