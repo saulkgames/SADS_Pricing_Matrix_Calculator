@@ -1,15 +1,14 @@
 # Status
-Updated: 2026-12-21
+Updated: 2026-12-22
 
 ## Current state
 - Active slice: None
 
 ## Next step
-User: confirm that P001-S03 starts first and provide two families — one quoted in MXN and one in USD — with their family values (quote and margin) and the results shown by the item form for their items.
-Agent, on confirmation: set P001-S03 in-progress, write it as active here, add its test cases to TESTS.md and build it.
+User: confirm starting [P001-S04](plans/P001-pricing-matrix/P001-S04-queue-processor.md) Queue record and processor (gates (a), (b) and (c) first).
 
 ## Blockers
-- P001-S03 needs the two families (one MXN, one USD) to fix the rounding rule and reconcile to the cent (audit gap 2).
+- None. (SuiteQL read format of `%` fields `custitem_drt_ci_flete` and `custitem_drt_ci_maniobras` when non-zero remains to be verified in P001-S04.)
 
 ## Unverified
 - `suitecloud project:validate` on a fresh clone: `deploy.xml` paths point to folders git does not track.

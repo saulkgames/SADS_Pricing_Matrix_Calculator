@@ -38,7 +38,7 @@ Update inventory item prices in bulk and with traceability from a single Suitele
 | DEC-12 | Exchange rate threshold is a script parameter; the watcher runs daily with the rate of the day; changes below the threshold are logged and ignored. |
 | DEC-13 | Suitelet screen: filter (price or margin, text or group) and editable sublist (current value, new value, % change, last change date). |
 | DEC-14 | Mandatory preview before confirmation: per family, affected items and range of final price change. |
-| DEC-15 | Price Family: max +/-6% per change and at least 7 days between changes. Margin Family: own limits, pending with the client. |
+| DEC-15 | Price Family: max +/-6% per change and at least 7 days between changes. Margin Family: no minimum interval; margin must not be 0 and may change by at most 50% up or down per edit (user, 2026-12-22). |
 | DEC-16 | Revised 2026-12-10 after P001-S01: the engine replicates the item formulas for freight, handling and insurance (RN-03, RN-04); they are not fixed amounts. |
 | DEC-17 | Resolves D-12 (2026-12-10): `customworkflow48`, `customworkflow49`, the locked `customscript_drt_ci_update_family_precio` and the CSV import of price levels are replaced by the project suite (bulk processor, plus a Client Script and User Event guards for manual item edits) and retired in P001-S08. Extended by DEC-18. |
 | DEC-18 | Control scope (user, 2026-12-15). Every element that is a component of the price calculation fields is controlled from this project, and any other element that writes or derives those fields or the price levels is disabled. This extends DEC-17 to `customscript_drt_item_ue` (module `drt_item_cm`, function `setPreciosFinales`), `customscript_drt_ci_coto_articulo_ue`, `customworkflow_alm_precios_a_centesimas` and the saved searches `customsearch2607` and `customsearch2608`, which become useless once workflows 48 and 49 are retired. Their functions are replaced by functions in the Client Script and User Event of the project suite (P001-S09) and they are retired in P001-S08. |
@@ -53,10 +53,10 @@ Update inventory item prices in bulk and with traceability from a single Suitele
 | RN-04 | Insurance = base price with charges x `custitem_drt_ci_cargo_seguro` (%). Price without margin = base price with charges + insurance. |
 | RN-05 | Profit amount = price without margin x (100 / (100 - margin) - 1). |
 | RN-06 | Final price = CEIL(ROUND((price without margin + profit + NVL(`custitem26`, 0)) x 4, 6)) / 4. |
-| RN-07 | Price level 1 = final price; price level 6 = ROUND(price without margin x 1.08, 2); currency MXN; first quantity break column only (Quantity Pricing is enabled). |
+| RN-07 | Price level 1 = final price; price level 6 = ROUND(price without margin x 1.08, 2), computed on the stored `priceWithoutMargin` rounded to 2 decimals (`custitem_alm_preciofinal_cargos`); currency MXN; first quantity break column only (Quantity Pricing is enabled). |
 | RN-08 | Stored fields written: `custitemalm_articulo_preciocotizacion` (quote), `custitem_drt_ci_margen_para_venta` (margin), `custitem11` (final), `custitem_alm_preciofinal_cargos` (without margin). The exchange rate field `custitem_drt_ci_exchangerate` is not stored and is not written. |
 | RN-09 | Skip the item, with a reason, when a family is missing or margin >= 100. |
-| RN-10 | Arithmetic uses controlled rounding so results match the formula fields to the cent. |
+| RN-10 | Controlled rounding (verified 47/47 items to the cent against FAM 012 MXN and FAM 063 USD, confirmed 2026-12-22): every intermediate currency value (`unitBasePrice`, `freightPercentAmount`, `handlingPercentAmount`, fixed freight x weight, fixed handling x weight, `freightTotal`, `handlingTotal`, `totalCharges`, `priceWithCharges`, `insuranceAmount`, `priceWithoutMargin`, `profitAmount`) is rounded half away from zero to 2 decimals before the next step. Only RN-06 applies `CEIL(ROUND(x * 4, 6)) / 4`. |
 
 Reference case (item form screenshot, recomputed to the cent): quote 25.10; rate 1.00; conversion 1,193.40; freight + handling 2,339.06; insurance 1% (322.93); margin 25. Results: unit base 29,954.34; with charges 32,293.40; without margin 32,616.33; profit 10,872.11; final 43,488.50; level 6 35,225.64.
 
@@ -139,7 +139,7 @@ Candidate slices, written as files once the previous ones settle the unknowns:
 ## Open decisions
 | ID | Question | Blocks |
 | --- | --- | --- |
-| D-11 | Margin Family limits and other client validations. | Closing P001-S05 |
+| D-11 | Resolved 2026-12-22 by DEC-15. | - |
 | D-12 | Resolved 2026-12-10 by DEC-17. | - |
 | D-17 | `customworkflow48` sets item cost and cost estimate = unit base price. Does the project suite take over that write? | P001-S08 |
 | D-18 | Manual item edit suite: which fields trigger recalculation, what the item guard blocks or rewrites, how it skips the processor context, and which factor sets level 6 (the sandbox `drt_item_cm` uses 1.05, DEC-07 states 1.08). The existing `customscript_drt_item_ue` runs in every context, including Map/Reduce and CSV import. | P001-S09 |

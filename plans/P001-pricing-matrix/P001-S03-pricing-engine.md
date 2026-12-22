@@ -1,6 +1,6 @@
 # P001-S03: Pricing engine (pure module)
 
-- Status: approved
+- Status: closed
 - Plan: [P001](plan-pmc.md)
 
 ## Objective
