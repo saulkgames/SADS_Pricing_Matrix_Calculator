@@ -19,7 +19,7 @@ Update inventory item prices in bulk and with traceability from a single Suitele
 - Per-customer, discount or promotion pricing. Taxes.
 - Item creation. Item types other than inventory items.
 - Locking item fields (decision DEC-04).
-- Retiring the existing workflows, user events, saved searches, locked script and CSV process before the project suite covers their writes (DEC-17, DEC-18, P001-S08).
+- Retiring the existing workflows, user events, saved searches, locked script and CSV process before the project suite covers their writes (DEC-17, DEC-18, P001-S09).
 
 ## Decisions
 | ID | Decision |
@@ -40,9 +40,14 @@ Update inventory item prices in bulk and with traceability from a single Suitele
 | DEC-14 | Mandatory preview before confirmation: per family, affected items and range of final price change. |
 | DEC-15 | Price Family: max +/-6% per change and at least 7 days between changes. Margin Family: no minimum interval; margin must not be 0 and may change by at most 50% up or down per edit (user, 2026-12-22). |
 | DEC-16 | Revised 2026-12-10 after P001-S01: the engine replicates the item formulas for freight, handling and insurance (RN-03, RN-04); they are not fixed amounts. |
-| DEC-17 | Resolves D-12 (2026-12-10): `customworkflow48`, `customworkflow49`, the locked `customscript_drt_ci_update_family_precio` and the CSV import of price levels are replaced by the project suite (bulk processor, plus a Client Script and User Event guards for manual item edits) and retired in P001-S08. Extended by DEC-18. |
-| DEC-18 | Control scope (user, 2026-12-15). Every element that is a component of the price calculation fields is controlled from this project, and any other element that writes or derives those fields or the price levels is disabled. This extends DEC-17 to `customscript_drt_item_ue` (module `drt_item_cm`, function `setPreciosFinales`), `customscript_drt_ci_coto_articulo_ue`, `customworkflow_alm_precios_a_centesimas` and the saved searches `customsearch2607` and `customsearch2608`, which become useless once workflows 48 and 49 are retired. Their functions are replaced by functions in the Client Script and User Event of the project suite (P001-S09) and they are retired in P001-S08. |
+| DEC-17 | Resolves D-12 (2026-12-10): `customworkflow48`, `customworkflow49`, the locked `customscript_drt_ci_update_family_precio` and the CSV import of price levels are replaced by the project suite (bulk processor, plus a Client Script and User Event guards for manual item edits) and retired in P001-S09. Extended by DEC-18. |
+| DEC-18 | Control scope (user, 2026-12-15). Every element that is a component of the price calculation fields is controlled from this project, and any other element that writes or derives those fields or the price levels is disabled. This extends DEC-17 to `customscript_drt_item_ue` (module `drt_item_cm`, function `setPreciosFinales`), `customscript_drt_ci_coto_articulo_ue`, `customworkflow_alm_precios_a_centesimas` and the saved searches `customsearch2607` and `customsearch2608`, which become useless once workflows 48 and 49 are retired. Their functions are replaced by functions in the Client Script and User Event of the project suite (P001-S10) and they are retired in P001-S09. |
 | DEC-19 | The rules that validate prices when the CSV or the processor builds its rows are written once, in pure modules, and also run as guards on the item record (Client Script and User Event), to prevent manual errors from the UI (user, 2026-12-15). Level 6 uses the factor 1.08 and the production rounding formulas (RN-06, RN-07). |
+| DEC-20 | Resolves D-13 (user, 2026-12-22): families are created only through the Suitelet; family creation via the UI is blocked with a non-script permission change (record access type to a permission list with no Create for the relevant roles). |
+| DEC-21 | Resolves D-16 (user, 2026-12-22): each family change creates one queue record; the processor runs one execution per family, up to 10 families per Suitelet submission. Gains error isolation, a precise history and simpler reports; removes the deduplication concern of gap 9. |
+| DEC-22 | Resolves D-17 (user, 2026-12-22): the project takes over writing item Cost and Cost Estimate. Cost is the landed cost = base price plus freight, handling and insurance (the price without margin `custitem_alm_preciofinal_cargos`), not the base-only `custitem_alm_preciounitario_base` that `customworkflow48` writes today. |
+| DEC-23 | Exchange rate threshold = 1% relative change vs. the last applied rate (user, 2026-12-22). The watcher run time is pending until the rate-update schedule is known. |
+| DEC-24 | Resolves D-18 (user, 2026-12-22): level 6 uses factor 1.08 (confirming DEC-07 and DEC-19). Recalculation on manual edit triggers on any stored field that is a formula input — unit conversion `custitem_alm_articulo_conversionunidad`, quote `custitemalm_articulo_preciocotizacion`, weight `custitem_drt_ci_precio_teorico`, the charge fields (`custitem_cargofijo_flete`, `custitem_drt_ci_flete`, `custitem_alm_cargofijo_maniobra`, `custitem_drt_ci_maniobras`), insurance `custitem_drt_ci_cargo_seguro`, and a Price Family or Margin Family change. |
 
 ## Business rules (pure domain, no N/ modules)
 | ID | Rule |
@@ -71,8 +76,8 @@ Architecture level 2 (ports and adapters): several script types share the same r
 | CSV rows module | `SADS_CM_spike_csv_rows.js` (promote or rename in P001-S04) | Processor | Build and validate each CSV row: headers, decimal mark, required cells, currency and price level IDs, RN-06 and RN-07. |
 | Exchange rate watcher | `SADS_SS_fx_watch.js` / `customscript_sads_ss_fx_watch` | Daily schedule | Compare the USD rate of the day with the last applied rate; queue an entry when the change reaches the threshold. |
 | Family guard | `SADS_UE_family_guard.js` / `customscript_sads_ue_family_guard` | beforeSubmit on both family records, including inline edit (xedit) | Reject price or margin changes that do not come from the Suitelet. |
-| Item price client | `SADS_CS_item_price.js` / `customscript_sads_cs_item_price` | Manual item edit in the UI | PENDING: behavior (D-18). Recalculates prices with the engine on manual edits and runs the same rules as the processor validation (DEC-19). |
-| Item price guard | `SADS_UE_item_price_guard.js` / `customscript_sads_ue_item_price_guard` | beforeSubmit / afterSubmit on inventory items | PENDING: behavior (D-18). Keeps stored price fields and price levels consistent outside the processor, with the same rules as the processor validation (DEC-19). |
+| Item price client | `SADS_CS_item_price.js` / `customscript_sads_cs_item_price` | Manual item edit in the UI | Recalculates prices with the engine when a stored formula-input field changes (DEC-24); runs the same rules as the processor validation (DEC-19). |
+| Item price guard | `SADS_UE_item_price_guard.js` / `customscript_sads_ue_item_price_guard` | beforeSubmit / afterSubmit on inventory items | Keeps stored price fields and price levels consistent outside the processor, with the same rules as the processor validation (DEC-19); level 6 uses factor 1.08 (DEC-24). |
 | Pricing engine | `SADS_CM_price_engine.js` | - | RN-01 to RN-10. |
 | Family rules | `SADS_CM_family_rules.js` | - | DEC-15 validations; limits as script parameters. |
 
@@ -108,7 +113,7 @@ New queue record `customrecord_sads_price_update`:
 | Origin | List: Suitelet, Exchange rate, Retry | - |
 | Original entry | Record `customrecord_sads_price_update` | Retries only. |
 | Items to process | Long text (IDs) | Retries only. |
-| Affected families | Long text (JSON: ID, old value, new value) | - |
+| Affected family | Long text (JSON: ID, old value, new value) | One family per record (DEC-21). |
 | Applied exchange rate | Decimal | Used by the watcher. |
 | Requested by, created, started, finished | Employee / date-time | - |
 | Totals | Integers | Processed, updated, skipped, failed. |
@@ -130,22 +135,23 @@ New queue record `customrecord_sads_price_update`:
 Candidate slices, written as files once the previous ones settle the unknowns:
 | Candidate | Result |
 | --- | --- |
-| P001-S05 | Suitelet with validations, preview, status view and retry; it starts the Scheduled processor, not the import. |
-| P001-S06 | Family lock: permissions plus guard User Event. |
-| P001-S07 | Exchange rate watcher; depends on the processor. |
-| P001-S08 | Production deployment, retiring `customworkflow48`, `customworkflow49`, `customscript_drt_item_ue`, `customscript_drt_ci_coto_articulo_ue`, `customworkflow_alm_precios_a_centesimas`, the saved searches `customsearch2607` and `customsearch2608`, the locked script and the CSV process (DEC-17, DEC-18), with written rollback. Excludes or retires the spike objects, parameterizes file and folder per environment, and defines who replaces the rounding of the centésimas workflow (P001-F13). Starts with the scriptid and definition comparison between sandbox and production (P001-R11). |
-| P001-S09 | Manual item edit suite: Client Script recalculation and item User Event guards, which replace the derivation of `customscript_drt_item_ue` (DEC-17, DEC-18, D-18). Depends on gate (c) and on `INVTITEM.RUNITPRICE`; adds a regression run of the processor with the guards active. |
+| P001-S05 | Suitelet with validations, preview, status view and retry; it starts the Scheduled processor, not the import. Creates one queue record per selected family, up to 10 (DEC-21). |
+| P001-S06 | Block family creation via UI: change the two family records' access type to "Use Permission List" with no Create for the relevant roles, so families are created only through the Suitelet (DEC-20). |
+| P001-S07 | Family lock: permissions plus guard User Event. |
+| P001-S08 | Exchange rate watcher; depends on the processor. |
+| P001-S09 | Production deployment, retiring `customworkflow48`, `customworkflow49`, `customscript_drt_item_ue`, `customscript_drt_ci_coto_articulo_ue`, `customworkflow_alm_precios_a_centesimas`, the saved searches `customsearch2607` and `customsearch2608`, the locked script and the CSV process (DEC-17, DEC-18), with written rollback. Excludes or retires the spike objects, parameterizes file and folder per environment, and defines who replaces the rounding of the centésimas workflow (P001-F13). Starts with the scriptid and definition comparison between sandbox and production (P001-R11). |
+| P001-S10 | Manual item edit suite: Client Script recalculation and item User Event guards, which replace the derivation of `customscript_drt_item_ue` (DEC-17, DEC-18, DEC-24). Depends on gate (c) and on `INVTITEM.RUNITPRICE`; adds a regression run of the processor with the guards active. |
 
 ## Open decisions
 | ID | Question | Blocks |
 | --- | --- | --- |
 | D-11 | Resolved 2026-12-22 by DEC-15. | - |
 | D-12 | Resolved 2026-12-10 by DEC-17. | - |
-| D-17 | `customworkflow48` sets item cost and cost estimate = unit base price. Does the project suite take over that write? | P001-S08 |
-| D-18 | Manual item edit suite: which fields trigger recalculation, what the item guard blocks or rewrites, how it skips the processor context, and which factor sets level 6 (the sandbox `drt_item_cm` uses 1.05, DEC-07 states 1.08). The existing `customscript_drt_item_ue` runs in every context, including Map/Reduce and CSV import. | P001-S09 |
-| D-13 | Are new families created through the Suitelet or in the UI with a special permission? | Nothing yet |
-| D-14 | Initial exchange rate threshold and watcher run time. | Closing P001-S07 |
-| D-16 | Maximum families per Suitelet submission (governance). | Measured in P001-S05 |
+| D-17 | Resolved 2026-12-22 by DEC-22. | - |
+| D-18 | Resolved 2026-12-22 by DEC-24. | - |
+| D-13 | Resolved 2026-12-22 by DEC-20. | - |
+| D-14 | Watcher run time (threshold 1% resolved by DEC-23). | Closing P001-S08 |
+| D-16 | Resolved 2026-12-22 by DEC-21. | - |
 
 ## Risks
 Risks and findings live in [TESTS.md](../../TESTS.md), section Pricing matrix calculator.

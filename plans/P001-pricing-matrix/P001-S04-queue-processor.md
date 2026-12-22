@@ -12,7 +12,8 @@ Resolve the three write-mechanism gates with evidence, then build the queue reco
   - (b) Read the import job message, the percent complete or the response CSV by script (Q26).
   - (c) Which user events and workflows run in a scripted import with "Run Server SuiteScript and Trigger Workflows" off.
 - Queue record `customrecord_sads_price_update` with the waiting and verification states and the fields for the job message, the percent complete, the CSV file ID and the response CSV link.
-- The Scheduled processor: build the CSV with the engine, submit the saved import, reconcile the read-back, update the entry and chain the next entry.
+- The Scheduled processor: build the CSV with the engine, submit the saved import, reconcile the read-back, update the entry and chain the next entry — one execution per queue record (one family, DEC-21).
+- Write item Cost and Cost Estimate = the price without margin (DEC-22).
 - The result CSV columns, one row per item (RN-07, RN-08):
   - Item Internal ID (reference).
   - `custitemalm_articulo_preciocotizacion` (quote) and `custitem_drt_ci_margen_para_venta` (margin).
@@ -25,7 +26,7 @@ The exact header names come from the saved import (P001-S02 dry-run CSV). The re
 | internalid | custitemalm_articulo_preciocotizacion | custitem_drt_ci_margen_para_venta | custitem_alm_preciofinal_cargos | custitem11 | Item Pricing 1: Quantity | Item Pricing 1: Price Currency | Item Pricing 1: Price Level | Item Pricing 1: Price | Item Pricing 2: Quantity | Item Pricing 2: Price Currency | Item Pricing 2: Price Level | Item Pricing 2: Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | — | 25.10 | 25 | 32,616.33 | 43,488.50 | 0 | MXN | 1 | 43,488.50 | 0 | MXN | 6 | 35,225.64 |
-- Deduplication when a Price Family and a Margin Family change in the same entry (one row per item).
+- One family per queue record (DEC-21) removes the deduplication concern of gap 9.
 - The rule for inactive items.
 - The CSV file and folder by relative path, so the folder ID does not matter in production.
 - Promotion, renaming or retirement of the spike code.
