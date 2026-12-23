@@ -58,16 +58,22 @@ If no criterion is met, the plan has one slice.
 6. Every slice leaves the system working and verifiable.
 
 ### Valid slice
-Propose a slice for approval only if its file has: a one-line Title; an Objective of one sentence; Includes and Excludes; observable Acceptance criteria; Verification with procedure and expected result; Dependencies or "None"; Rollback when there is an irreversible step. It must fit in one session. If anything is missing, rewrite or split the slice first.
+Propose a slice for approval only if its file has: a one-line Title; an Objective of one sentence; Includes and Excludes; observable Acceptance criteria; Verification with procedure and expected result; Dependencies or "None"; Parallel (yes or no); Rollback when there is an irreversible step. It must fit in one session. If anything is missing, rewrite or split the slice first.
 
 Signs of a bad cut: the slice is a layer ("backend only", "tests only"); the objective mixes investigating and fixing; the acceptance criterion is "it works"; it mixes refactoring with a behavior change; it depends on a slice that is not approved.
+
+### Parallel
+Each slice declares whether it may run in parallel with other slices, as `Parallel: yes` or `Parallel: no`.
+- `Parallel: no` when the slice shares a result or object with another slice (both build the same piece). Two sessions must not build those slices at the same time.
+- `Parallel: yes` when the slice does not share a result with the slices in progress; several independent slices may run in parallel, one per session.
+- Slices late in the plan usually have `Parallel: no`, because they depend on several earlier slices.
 
 ### Lifecycle
 | Status | Meaning | Next status when |
 | --- | --- | --- |
 | proposed | Written by the agent | The user approves it → approved |
 | approved | Ready to start | The agent starts it → in-progress |
-| in-progress | Being built; only one slice at a time | The agent delivers the code → in-review |
+| in-progress | Being built; runs in parallel with other slices only when Parallel is yes | The agent delivers the code → in-review |
 | in-review | Code delivered | The user approves the code → in-testing |
 | in-testing | Test cases running | The user approves the results → closed |
 | closed | Delivered, with evidence and commit | Final |
