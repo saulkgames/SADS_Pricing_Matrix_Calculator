@@ -2,65 +2,87 @@
  * @NApiVersion 2.1
  * @NModuleScope SameAccount
  *
- * P001-S05: validation of a price update request. No N/ imports.
+ * P001-S05: reads what the user submitted and what the queue records say about past changes. No N/ imports.
  * Messages are shown to the user, so they are in Spanish.
  */
 define([], () => {
     const ID_PATTERN = /^[1-9]\d*$/;
+    // 1234.5 or 1,234.5. Any other use of the comma is rejected, not guessed.
+    const NUMBER_PATTERN = /^-?(\d+|\d{1,3}(,\d{3})+)(\.\d+)?$/;
+    const TYPES = ['price', 'margin'];
+    // Sinaloa is UTC-7 all year. Calendar days are counted there, not in the server time zone.
+    const UTC_OFFSET_MS = -7 * 60 * 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
 
-    /**
-     * Reads the submitted form.
-     *
-     * @param {{priceFamily?: string, marginFamily?: string, items?: string, wholeFamily?: boolean}} input Form values.
-     * @returns {{family: {type: string, id: number}, items: number[]}} Request. No items means the whole family.
-     * @throws {Error} When the request is not valid.
-     */
-    const parseRequest = (input) => {
-        const price = String(input.priceFamily || '').trim();
-        const margin = String(input.marginFamily || '').trim();
-        if (Boolean(price) === Boolean(margin)) {
-            throw new Error('Elige una familia de precio o una de margen, solo una.');
-        }
-        if (!ID_PATTERN.test(price || margin)) {
-            throw new Error('La familia no es válida.');
-        }
-        const tokens = String(input.items || '').split(/[\s,]+/).filter(Boolean);
-        if (!tokens.every((token) => ID_PATTERN.test(token))) {
-            throw new Error('Los artículos deben ser IDs internos separados por comas.');
-        }
-        if (tokens.length === 0 && !input.wholeFamily) {
-            throw new Error('Escribe los IDs de los artículos o marca "Procesar toda la familia".');
-        }
-        if (tokens.length > 0 && input.wholeFamily) {
-            throw new Error('Usa la lista de artículos o "Procesar toda la familia", no ambas.');
-        }
-        return {
-            family: { type: price ? 'price' : 'margin', id: Number(price || margin) },
-            items: [...new Set(tokens)].map(Number)
-        };
+    const parseType = (value) => (TYPES.includes(value) ? value : 'price');
+
+    const parseNumber = (text) => {
+        const trimmed = String(text === null || text === undefined ? '' : text).trim();
+        return NUMBER_PATTERN.test(trimmed) ? Number(trimmed.replace(/,/g, '')) : null;
     };
 
     /**
-     * Checks the request against the items of the family.
+     * Keeps the lines where the user wrote a new value.
      *
-     * @param {number[]} items Requested item IDs. Empty means every row.
-     * @param {Object[]} familyRows Item rows of the family.
-     * @returns {number} Items that the queue record will process.
-     * @throws {Error} When an item is not in the family.
+     * @param {Array<{id: string, shown: string, next: string}>} lines Sublist lines.
+     * @returns {Array<{id: string, shown: number|null, next: number|null}>} Changes. `next` is null when it is not a number.
+     * @throws {Error} When there is no change or a line is not valid.
      */
-    const checkItems = (items, familyRows) => {
-        const wanted = new Set(items.map(String));
-        const rows = wanted.size > 0 ? familyRows.filter((row) => wanted.has(String(row.id))) : familyRows;
-        if (rows.length === 0) {
-            throw new Error('La familia no tiene artículos de inventario que coincidan.');
+    const readChanges = (lines) => {
+        const changes = lines
+            .filter((line) => String(line.next || '').trim() !== '')
+            .map((line) => ({ id: String(line.id), shown: parseNumber(line.shown), next: parseNumber(line.next) }));
+        if (changes.length === 0) {
+            throw new Error('Escribe al menos un valor nuevo.');
         }
-        const found = new Set(rows.map((row) => String(row.id)));
-        const missing = [...wanted].filter((id) => !found.has(id));
-        if (missing.length > 0) {
-            throw new Error(`Estos artículos no pertenecen a la familia: ${missing.join(', ')}.`);
+        if (!changes.every(({ id }) => ID_PATTERN.test(id)) || new Set(changes.map(({ id }) => id)).size !== changes.length) {
+            throw new Error('La lista de familias no es válida. Recarga la página.');
         }
-        return rows.length;
+        return changes;
     };
 
-    return { parseRequest, checkItems };
+    const parseFamily = (text) => {
+        try {
+            return JSON.parse(text) || {};
+        } catch (error) {
+            return {};
+        }
+    };
+
+    /**
+     * Last change date and open queue records of the families of one type.
+     * A record is a change only when it carries `at`, the date the Suitelet saved the family value.
+     *
+     * @param {Array<{statusid: number|string, family: string}>} entries Queue records.
+     * @param {string} type `price` or `margin`.
+     * @param {Array<number|string>} openStatusIds Status IDs of records that are not finished.
+     * @returns {{lastChange: Object<string, string>, open: Set<string>}} Last change (ISO date) and open family IDs.
+     */
+    const readHistory = (entries, type, openStatusIds) => {
+        const openIds = new Set(openStatusIds.map(String));
+        const lastChange = {};
+        const open = new Set();
+        entries.forEach((entry) => {
+            const family = parseFamily(entry.family);
+            if (family.type !== type) {
+                return;
+            }
+            const id = String(family.id);
+            if (openIds.has(String(entry.statusid))) {
+                open.add(id);
+            }
+            if (family.at && (!lastChange[id] || family.at > lastChange[id])) {
+                lastChange[id] = family.at;
+            }
+        });
+        return { lastChange, open };
+    };
+
+    const localDay = (iso) => Math.floor((new Date(iso).getTime() + UTC_OFFSET_MS) / DAY_MS);
+
+    const daysBetween = (fromIso, toIso) => localDay(toIso) - localDay(fromIso);
+
+    const formatDay = (iso) => new Date(new Date(iso).getTime() + UTC_OFFSET_MS).toISOString().slice(0, 10);
+
+    return { parseType, parseNumber, readChanges, parseFamily, readHistory, daysBetween, formatDay };
 });

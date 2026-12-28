@@ -55,16 +55,16 @@ define(['./SADS_CM_price_engine'], (engine) => {
     ];
 
     /**
-     * Builds the CSV of one queue record. Inactive items (DEC-25) and items the engine rejects are skipped.
+     * Prices the items of one queue record. The preview uses it too, so both count the same items.
+     * Inactive items (DEC-25) and items the engine rejects are skipped.
      * Item values come from the row; quote and margin come from the families (`row.quote`, `row.margin`).
      *
      * @param {Object[]} rows Item rows keyed by item field ID, plus `id`, `isinactive`, `quote` and `margin`.
      * @param {{usdExchangeRate?: number}} context Run context.
-     * @returns {{csv: string, written: string[], skipped: Array<{id: string, reason: string}>}} Batch.
+     * @returns {{priced: Array<{id: string, row: Object, values: Object}>, skipped: Array<{id: string, reason: string}>}} Result.
      */
-    const buildBatch = (rows, context) => {
-        const lines = [HEADERS.join(',')];
-        const written = [];
+    const priceRows = (rows, context) => {
+        const priced = [];
         const skipped = [];
         const seen = new Set();
         (rows || []).forEach((row) => {
@@ -82,10 +82,22 @@ define(['./SADS_CM_price_engine'], (engine) => {
                 skipped.push({ id, reason: result.reason });
                 return;
             }
-            lines.push(toRow(id, result.values).join(','));
-            written.push(id);
+            priced.push({ id, row, values: result.values });
         });
-        return { csv: `${lines.join('\n')}\n`, written, skipped };
+        return { priced, skipped };
+    };
+
+    /**
+     * Builds the CSV of one queue record.
+     *
+     * @param {Object[]} rows Item rows, as in `priceRows`.
+     * @param {{usdExchangeRate?: number}} context Run context.
+     * @returns {{csv: string, written: string[], skipped: Array<{id: string, reason: string}>}} Batch.
+     */
+    const buildBatch = (rows, context) => {
+        const { priced, skipped } = priceRows(rows, context);
+        const lines = [HEADERS.join(','), ...priced.map(({ id, values }) => toRow(id, values).join(','))];
+        return { csv: `${lines.join('\n')}\n`, written: priced.map(({ id }) => id), skipped };
     };
 
     /**
@@ -171,5 +183,5 @@ define(['./SADS_CM_price_engine'], (engine) => {
 
     const formatDetail = (label, entries) => entries.map((entry) => `${label} ${entry.id}: ${entry.reason}`).join('\n');
 
-    return { HEADERS, buildBatch, parseCsv, reconcile, finalStatus, formatDetail };
+    return { HEADERS, priceRows, buildBatch, parseCsv, reconcile, finalStatus, formatDetail };
 });

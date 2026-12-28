@@ -74,7 +74,7 @@ Architecture level 2 (ports and adapters): several script types share the same r
 
 | Component | File / script ID | Trigger | Responsibility |
 | --- | --- | --- | --- |
-| Suitelet | `SADS_SL_price_update.js` / `customscript_sads_sl_price_update` | User | Edit, validate, preview, confirm, save families, create queue entry, show status, retry failed items. |
+| Suitelet | `SADS_SL_price_update.js` / `customscript_sads_sl_price_update`, with `SADS_CS_price_update.js` (on-screen help), `SADS_CM_price_request.js` and `SADS_CM_price_preview.js` (pure) and `SADS_CM_family_data.js` (adapter) | User | Edit, validate, preview, confirm, save families, create queue entry, show status, retry failed items. |
 | Processor | `SADS_SS_price_processor.js` / `customscript_sads_ss_price_processor`, with `SADS_CM_price_batch.js` (pure) and `SADS_CM_price_data.js` (adapter) | Suitelet, watcher, previous run | Take next queued entry, compute values with the engine, build and validate the CSV, submit the saved import, reconcile the read-back, update the entry, chain the next entry. |
 | Saved CSV import | `custimport_sads_prices_update` (SDF object, per P001-S02) | Processor | Map the item Internal ID, `custitem11`, `custitem_alm_preciofinal_cargos`, the quote, the margin and price levels 1 and 6. |
 | CSV rows module | `SADS_CM_price_batch.js` (replaces the spike module) | Processor | Build the CSV rows from the engine results, skip items with a reason, reconcile the read-back. |

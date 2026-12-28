@@ -11,6 +11,7 @@ define(['N/query', 'N/record', 'N/file', 'N/task', 'N/currency', 'N/runtime'], (
     // A file that exists only to resolve the CSV folder by path, so no folder ID is stored.
     const FOLDER_MARKER = 'SuiteScripts/SADS_Pricing_Matrix_Calculator/csv/sads_csv_folder.txt';
     const PAGE_SIZE = 1000;
+    const HISTORY_ROWS = 5000;
     const ID_PATTERN = /^[1-9]\d*$/;
     const FAMILY_COLUMN = {
         price: 'custitem_pfp_famprecios_',
@@ -71,6 +72,16 @@ define(['N/query', 'N/record', 'N/file', 'N/task', 'N/currency', 'N/runtime'], (
         );
 
     /**
+     * Status and family of the newest queue records, to find open records and the last family changes.
+     *
+     * @returns {Array<{id: number, statusid: number, family: string}>} Newest first.
+     */
+    const familyEntries = () =>
+        run(
+            `SELECT * FROM (SELECT id, ${FIELD}status AS statusid, ${FIELD}family AS family FROM ${QUEUE} ORDER BY id DESC) WHERE ROWNUM <= ${HISTORY_ROWS}`
+        );
+
+    /**
      * Oldest queue record in one of the given states.
      *
      * @param {Object} ids Status internal IDs by name.
@@ -111,7 +122,7 @@ define(['N/query', 'N/record', 'N/file', 'N/task', 'N/currency', 'N/runtime'], (
             params.push(Number(family.id));
         }
         return run(
-            `SELECT i.id, i.isinactive, i.custitem_pfp_famprecios_, i.custitem_pfp_fammargenes_, i.custitem_moneda_cotizacion, i.custitem_alm_articulo_conversionunidad, i.custitem_drt_ci_precio_teorico, i.custitem_cargofijo_flete, i.custitem_drt_ci_flete, i.custitem_alm_cargofijo_maniobra, i.custitem_drt_ci_maniobras, i.custitem_drt_ci_cargo_seguro, i.custitem26, p.custrecord_drt_ci_f_precio AS quote, m.custrecord_drt_ci_m_margen AS margin FROM item i LEFT JOIN customrecord_pfp_famprecios p ON p.id = i.custitem_pfp_famprecios_ LEFT JOIN customrecord_pfp_fammargenes_ m ON m.id = i.custitem_pfp_fammargenes_ WHERE i.itemtype = 'InvtPart' AND ${filter} ORDER BY i.id`,
+            `SELECT i.id, i.isinactive, i.custitem_pfp_famprecios_, i.custitem_pfp_fammargenes_, i.custitem_moneda_cotizacion, i.custitem_alm_articulo_conversionunidad, i.custitem_drt_ci_precio_teorico, i.custitem_cargofijo_flete, i.custitem_drt_ci_flete, i.custitem_alm_cargofijo_maniobra, i.custitem_drt_ci_maniobras, i.custitem_drt_ci_cargo_seguro, i.custitem26, i.custitem11, p.custrecord_drt_ci_f_precio AS quote, m.custrecord_drt_ci_m_margen AS margin FROM item i LEFT JOIN customrecord_pfp_famprecios p ON p.id = i.custitem_pfp_famprecios_ LEFT JOIN customrecord_pfp_fammargenes_ m ON m.id = i.custitem_pfp_fammargenes_ WHERE i.itemtype = 'InvtPart' AND ${filter} ORDER BY i.id`,
             params
         );
     };
@@ -171,6 +182,8 @@ define(['N/query', 'N/record', 'N/file', 'N/task', 'N/currency', 'N/runtime'], (
     return {
         createEntry,
         latestEntries,
+        familyEntries,
+        run,
         startProcessor,
         remainingUsage,
         statusIds,

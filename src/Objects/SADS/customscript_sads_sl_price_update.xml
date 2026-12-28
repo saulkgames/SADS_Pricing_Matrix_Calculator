@@ -1,5 +1,5 @@
 <suitelet scriptid="customscript_sads_sl_price_update">
-  <description>P001-S05 increment 1. Queues the price update of one family and shows the latest queue records.</description>
+  <description>P001-S05. Changes Price Family and Margin Family values with validation and preview, queues the item update and shows the latest queue records.</description>
   <isinactive>F</isinactive>
   <name>SADS SL Price Update</name>
   <notifyadmins>F</notifyadmins>
@@ -7,6 +7,68 @@
   <notifyowner>T</notifyowner>
   <notifyuser>F</notifyuser>
   <scriptfile>[/SuiteScripts/SADS_Pricing_Matrix_Calculator/SADS_SL_price_update.js]</scriptfile>
+  <scriptcustomfields>
+    <scriptcustomfield scriptid="custscript_sads_pu_max_price_pct">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultvalue>6</defaultvalue>
+      <description>DEC-15. Maximum change of a Price Family, up or down, in percent.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>FLOAT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Max Price Change Percent</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_pu_min_days">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultvalue>7</defaultvalue>
+      <description>DEC-15. Minimum calendar days between two changes of a Price Family.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>INTEGER</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Min Days Between Price Changes</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_pu_max_margin_pct">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultvalue>50</defaultvalue>
+      <description>DEC-15. Maximum change of a Margin Family, up or down, in percent of the current margin.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>FLOAT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Max Margin Change Percent</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_pu_max_families">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultvalue>10</defaultvalue>
+      <description>DEC-21. Maximum families changed in one submission.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>INTEGER</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Max Families Per Submission</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+  </scriptcustomfields>
   <scriptdeployments>
     <scriptdeployment scriptid="customdeploy_sads_sl_price_update">
       <allemployees>F</allemployees>
