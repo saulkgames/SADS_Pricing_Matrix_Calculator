@@ -1,0 +1,32 @@
+<customlist scriptid="customlist_sads_pu_status">
+  <description></description>
+  <isinactive>F</isinactive>
+  <isordered>F</isordered>
+  <name>SADS Price Update Status</name>
+  <customvalues>
+    <customvalue scriptid="val_sads_pu_queued">
+      <isinactive>F</isinactive>
+      <value>Queued</value>
+    </customvalue>
+    <customvalue scriptid="val_sads_pu_running">
+      <isinactive>F</isinactive>
+      <value>Running</value>
+    </customvalue>
+    <customvalue scriptid="val_sads_pu_waiting">
+      <isinactive>F</isinactive>
+      <value>Waiting</value>
+    </customvalue>
+    <customvalue scriptid="val_sads_pu_succeeded">
+      <isinactive>F</isinactive>
+      <value>Succeeded</value>
+    </customvalue>
+    <customvalue scriptid="val_sads_pu_failed">
+      <isinactive>F</isinactive>
+      <value>Failed</value>
+    </customvalue>
+    <customvalue scriptid="val_sads_pu_partial">
+      <isinactive>F</isinactive>
+      <value>Partial</value>
+    </customvalue>
+  </customvalues>
+</customlist>

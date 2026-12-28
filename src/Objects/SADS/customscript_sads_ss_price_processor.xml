@@ -1,0 +1,17 @@
+<scheduledscript scriptid="customscript_sads_ss_price_processor">
+  <description>P001 price update processor. Takes one queue record, submits the saved CSV import and reconciles the read-back.</description>
+  <isinactive>F</isinactive>
+  <name>SADS SS Price Processor</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <scriptfile>[/SuiteScripts/SADS_Pricing_Matrix_Calculator/SADS_SS_price_processor.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_sads_ss_price_processor">
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <status>NOTSCHEDULED</status>
+      <title>SADS SS Price Processor</title>
+    </scriptdeployment>
+  </scriptdeployments>
+</scheduledscript>

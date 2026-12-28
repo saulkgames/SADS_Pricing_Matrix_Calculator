@@ -1,4 +1,4 @@
-import rules from 'SuiteScripts/SADS_Pricing_Matrix_Calculator/spike/SADS_CM_spike_price_rules';
+import rules from 'SuiteScripts/SADS_Pricing_Matrix_Spike/SADS_CM_spike_price_rules';
 
 describe('roundHalfUp', () => {
     it('rounds half away from zero without binary noise', () => {

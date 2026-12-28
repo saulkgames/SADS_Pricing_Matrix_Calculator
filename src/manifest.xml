@@ -5,6 +5,7 @@
         <features>
             <feature required="true">SERVERSIDESCRIPTING</feature>
             <feature required="true">INVENTORY</feature>
+            <feature required="true">CUSTOMRECORDS</feature>
         </features>
         <objects>
             <object>custitem11</object>
@@ -12,6 +13,11 @@
             <object>custitemalm_articulo_preciocotizacion</object>
             <object>custitem_drt_ci_margen_para_venta</object>
             <object>custform_331_5490848_152</object>
+            <object>customrole1030</object>
+            <object>customrole1012</object>
+            <object>customrole1028</object>
+            <object>customrole1014</object>
+            <object>customrolealm_cordinador</object>
         </objects>
     </dependencies>
 </manifest>

@@ -1,11 +1,11 @@
 <scheduledscript scriptid="customscript_sads_ss_spike_csv">
   <description>P001-S02 spike, variant B. Builds the price CSV from the sample JSON and, only when the submit parameter is checked, starts the saved CSV import.</description>
-  <isinactive>F</isinactive>
+  <isinactive>T</isinactive>
   <name>SADS SS Spike CSV Import</name>
   <notifyadmins>F</notifyadmins>
   <notifyemails></notifyemails>
   <notifyowner>T</notifyowner>
-  <scriptfile>[/SuiteScripts/SADS_Pricing_Matrix_Calculator/spike/SADS_SS_spike_csv_import.js]</scriptfile>
+  <scriptfile>[/SuiteScripts/SADS_Pricing_Matrix_Spike/SADS_SS_spike_csv_import.js]</scriptfile>
   <scriptcustomfields>
     <scriptcustomfield scriptid="custscript_sads_spike_sample_file">
       <accesslevel>2</accesslevel>
@@ -83,7 +83,7 @@
     <scriptdeployment scriptid="customdeploy_sads_ss_spike_csv">
       <custscript_sads_spike_out_folder>1124946</custscript_sads_spike_out_folder>
       <custscript_sads_spike_sample_file>3162769</custscript_sads_spike_sample_file>
-      <isdeployed>T</isdeployed>
+      <isdeployed>F</isdeployed>
       <loglevel>AUDIT</loglevel>
       <status>NOTSCHEDULED</status>
       <title>SADS SS Spike CSV Import</title>

@@ -1,4 +1,4 @@
-import csvRows from 'SuiteScripts/SADS_Pricing_Matrix_Calculator/spike/SADS_CM_spike_csv_rows';
+import csvRows from 'SuiteScripts/SADS_Pricing_Matrix_Spike/SADS_CM_spike_csv_rows';
 
 const ITEM = { id: 13794, quote: 17.85, margin: 25, custitem11: 4953.5, cargos: 3526.2 };
 

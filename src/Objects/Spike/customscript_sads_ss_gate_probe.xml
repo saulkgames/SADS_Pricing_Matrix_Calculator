@@ -1,0 +1,110 @@
+<scheduledscript scriptid="customscript_sads_ss_gate_probe">
+  <description>P001-S04 gate probe. Builds a 2-item CSV that shifts quote and margin, and submits the saved import only when the submit parameter is checked. A second run with the evidence file ID inspects the task and the read-back.</description>
+  <isinactive>T</isinactive>
+  <name>SADS SS Gate Probe</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <scriptfile>[/SuiteScripts/SADS_Pricing_Matrix_Spike/SADS_SS_gate_probe.js]</scriptfile>
+  <scriptcustomfields>
+    <scriptcustomfield scriptid="custscript_sads_gate_item_ids">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultvalue>1486,1512</defaultvalue>
+      <description>Two inventory item internal IDs, comma-separated. The gate write uses these items only.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Gate Item IDs</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_gate_out_folder">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <description>File Cabinet folder internal ID for the CSV, the evidence JSON and the user-event log.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Gate Output Folder</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_gate_import_id">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultvalue>custimport_sads_prices_update</defaultvalue>
+      <description>Script ID of the saved CSV import used as mappingId.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Gate Saved Import ID</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_gate_submit">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <description>Unchecked: dry run, only the CSV and evidence file are saved. Checked: the saved import is started.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>CHECKBOX</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Gate Submit Import</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_gate_evidence">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <description>Evidence file internal ID from the submit run. When set, this execution inspects and does not submit.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Gate Evidence File</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_sads_gate_delta">
+      <accesslevel>2</accesslevel>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultvalue>0.01</defaultvalue>
+      <description>Amount added to the quote and the margin. The approved gate write uses 0.01.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>SADS Gate Quote Margin Delta</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+  </scriptcustomfields>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_sads_ss_gate_probe">
+      <custscript_sads_gate_delta>0.01</custscript_sads_gate_delta>
+      <custscript_sads_gate_import_id>custimport_sads_prices_update</custscript_sads_gate_import_id>
+      <custscript_sads_gate_item_ids>1486,1512</custscript_sads_gate_item_ids>
+      <custscript_sads_gate_out_folder>1124946</custscript_sads_gate_out_folder>
+      <isdeployed>F</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <status>NOTSCHEDULED</status>
+      <title>SADS SS Gate Probe</title>
+    </scriptdeployment>
+  </scriptdeployments>
+</scheduledscript>

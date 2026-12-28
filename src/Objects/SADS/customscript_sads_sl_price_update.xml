@@ -1,0 +1,22 @@
+<suitelet scriptid="customscript_sads_sl_price_update">
+  <description>P001-S05 increment 1. Queues the price update of one family and shows the latest queue records.</description>
+  <isinactive>F</isinactive>
+  <name>SADS SL Price Update</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <notifyuser>F</notifyuser>
+  <scriptfile>[/SuiteScripts/SADS_Pricing_Matrix_Calculator/SADS_SL_price_update.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_sads_sl_price_update">
+      <allemployees>F</allemployees>
+      <allroles>F</allroles>
+      <audslctrole>ADMINISTRATOR|[scriptid=customrole1030]|[scriptid=customrole1012]|[scriptid=customrole1028]|[scriptid=customrole1014]|[scriptid=customrolealm_cordinador]</audslctrole>
+      <isdeployed>T</isdeployed>
+      <isonline>F</isonline>
+      <loglevel>AUDIT</loglevel>
+      <status>RELEASED</status>
+      <title>SADS SL Price Update</title>
+    </scriptdeployment>
+  </scriptdeployments>
+</suitelet>

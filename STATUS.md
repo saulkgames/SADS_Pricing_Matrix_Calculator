@@ -1,15 +1,16 @@
 # Status
-Updated: 2026-12-22
+Updated: 2026-12-28
 
 ## Current state
-- Active slice: None
+- Active slice: [P001-S05](plans/P001-pricing-matrix/P001-S05-suitelet.md) Price update Suitelet. Give the authorized roles one screen to change Price Families and Margin Families, queue the recalculation and follow its result.
+- Increment 1 is deployed to sandbox and verified.
 
 ## Next step
-User: confirm starting [P001-S04](plans/P001-pricing-matrix/P001-S04-queue-processor.md) Queue record and processor (gates (a), (b) and (c) first).
+Write the acceptance criteria of P001-S05 increment 2 and ask approval before building it.
 
 ## Blockers
-- None. (SuiteQL read format of `%` fields `custitem_drt_ci_flete` and `custitem_drt_ci_maniobras` when non-zero remains to be verified in P001-S04.)
+- None.
 
 ## Unverified
 - `suitecloud project:validate` on a fresh clone: `deploy.xml` paths point to folders git does not track.
-- Whether a script can read the CSV import job message, percent complete and response CSV (P001-S04 gate (b)).
+- Whether workflows (not user events) run in a scripted import with "Run Server SuiteScript and Trigger Workflows" off: gate (c) probed user events only.

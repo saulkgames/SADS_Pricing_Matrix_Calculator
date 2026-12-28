@@ -45,9 +45,13 @@ Update inventory item prices in bulk and with traceability from a single Suitele
 | DEC-19 | The rules that validate prices when the CSV or the processor builds its rows are written once, in pure modules, and also run as guards on the item record (Client Script and User Event), to prevent manual errors from the UI (user, 2026-12-15). Level 6 uses the factor 1.08 and the production rounding formulas (RN-06, RN-07). |
 | DEC-20 | Resolves D-13 (user, 2026-12-22): families are created only through the Suitelet; family creation via the UI is blocked with a non-script permission change (record access type to a permission list with no Create for the relevant roles). |
 | DEC-21 | Resolves D-16 (user, 2026-12-22): each family change creates one queue record; the processor runs one execution per family, up to 10 families per Suitelet submission. Gains error isolation, a precise history and simpler reports; removes the deduplication concern of gap 9. |
-| DEC-22 | Resolves D-17 (user, 2026-12-22): the project takes over writing item Cost and Cost Estimate. Cost is the landed cost = base price plus freight, handling and insurance (the price without margin `custitem_alm_preciofinal_cargos`), not the base-only `custitem_alm_preciounitario_base` that `customworkflow48` writes today. |
+| DEC-22 | Resolves D-17 (user, 2026-12-22): the project takes over writing item Cost and Cost Estimate. Cost is the landed cost = base price plus freight, handling and insurance (the price without margin `custitem_alm_preciofinal_cargos`), not the base-only `custitem_alm_preciounitario_base` that `customworkflow48` writes today. Superseded by DEC-28. |
 | DEC-23 | Exchange rate threshold = 1% relative change vs. the last applied rate (user, 2026-12-22). The watcher run time is pending until the rate-update schedule is known. |
 | DEC-24 | Resolves D-18 (user, 2026-12-22): level 6 uses factor 1.08 (confirming DEC-07 and DEC-19). Recalculation on manual edit triggers on any stored field that is a formula input — unit conversion `custitem_alm_articulo_conversionunidad`, quote `custitemalm_articulo_preciocotizacion`, weight `custitem_drt_ci_precio_teorico`, the charge fields (`custitem_cargofijo_flete`, `custitem_drt_ci_flete`, `custitem_alm_cargofijo_maniobra`, `custitem_drt_ci_maniobras`), insurance `custitem_drt_ci_cargo_seguro`, and a Price Family or Margin Family change. |
+| DEC-25 | Resolves gap 10 (user, 2026-12-22): the processor skips inactive inventory items (`isinactive` = T) in the family and reports them as skipped with reason `INACTIVE` in the queue detail, like DEC-08. |
+| DEC-26 | Resolves gaps 6 and 7 (user, 2026-12-22): the three stored legacy fields `custitem_drt_ci_precio_sin_margen`, `custitem_alm_preciofinal_almacenado` and `custitem_drt_ci_cargos_flete_mxn` are not written or rounded by the project; they stay out of the engine and the CSV. |
+| DEC-27 | Resolves the centésimas rounding (user, 2026-12-22): the legacy fields rounded by `customworkflow_alm_precios_a_centesimas` are out of scope and are no longer part of the price calculation; RN-06 covers the final price rounded by the project. The workflow is retired in P001-S09 without a replacement for those fields. |
+| DEC-28 | Resolves the Cost and Cost Estimate semantics (user, 2026-12-27, revised same day): the project does not write Purchase Price (`cost`); NetSuite derives it natively from the latest purchase. Cost Estimate (`costestimate`, Item Defined Cost) = final price `custitem11`, rounded to 2 decimals (RN-06). Supersedes DEC-22, which wrote both as the landed cost `custitem_alm_preciofinal_cargos`. |
 
 ## Business rules (pure domain, no N/ modules)
 | ID | Rule |
@@ -71,9 +75,9 @@ Architecture level 2 (ports and adapters): several script types share the same r
 | Component | File / script ID | Trigger | Responsibility |
 | --- | --- | --- | --- |
 | Suitelet | `SADS_SL_price_update.js` / `customscript_sads_sl_price_update` | User | Edit, validate, preview, confirm, save families, create queue entry, show status, retry failed items. |
-| Processor | Scheduled script — CSV generator and saved import submit (name decided in P001-S04; DEC-03) | Suitelet, watcher, previous run | Take next queued entry, compute values with the engine, build and validate the CSV, submit the saved import, reconcile the read-back, update the entry, chain the next entry. |
+| Processor | `SADS_SS_price_processor.js` / `customscript_sads_ss_price_processor`, with `SADS_CM_price_batch.js` (pure) and `SADS_CM_price_data.js` (adapter) | Suitelet, watcher, previous run | Take next queued entry, compute values with the engine, build and validate the CSV, submit the saved import, reconcile the read-back, update the entry, chain the next entry. |
 | Saved CSV import | `custimport_sads_prices_update` (SDF object, per P001-S02) | Processor | Map the item Internal ID, `custitem11`, `custitem_alm_preciofinal_cargos`, the quote, the margin and price levels 1 and 6. |
-| CSV rows module | `SADS_CM_spike_csv_rows.js` (promote or rename in P001-S04) | Processor | Build and validate each CSV row: headers, decimal mark, required cells, currency and price level IDs, RN-06 and RN-07. |
+| CSV rows module | `SADS_CM_price_batch.js` (replaces the spike module) | Processor | Build the CSV rows from the engine results, skip items with a reason, reconcile the read-back. |
 | Exchange rate watcher | `SADS_SS_fx_watch.js` / `customscript_sads_ss_fx_watch` | Daily schedule | Compare the USD rate of the day with the last applied rate; queue an entry when the change reaches the threshold. |
 | Family guard | `SADS_UE_family_guard.js` / `customscript_sads_ue_family_guard` | beforeSubmit on both family records, including inline edit (xedit) | Reject price or margin changes that do not come from the Suitelet. |
 | Item price client | `SADS_CS_item_price.js` / `customscript_sads_cs_item_price` | Manual item edit in the UI | Recalculates prices with the engine when a stored formula-input field changes (DEC-24); runs the same rules as the processor validation (DEC-19). |
@@ -131,11 +135,11 @@ New queue record `customrecord_sads_price_update`:
 | [P001-S02](P001-S02-mr-vs-csv-spike.md) | Map/Reduce vs CSV import write spike |
 | [P001-S03](P001-S03-pricing-engine.md) | Pricing engine (pure module) |
 | [P001-S04](P001-S04-queue-processor.md) | Queue record and processor |
+| [P001-S05](P001-S05-suitelet.md) | Price update Suitelet |
 
 Candidate slices, written as files once the previous ones settle the unknowns:
 | Candidate | Result |
 | --- | --- |
-| P001-S05 | Suitelet with validations, preview, status view and retry; it starts the Scheduled processor, not the import. Creates one queue record per selected family, up to 10 (DEC-21). |
 | P001-S06 | Block family creation via UI: change the two family records' access type to "Use Permission List" with no Create for the relevant roles, so families are created only through the Suitelet (DEC-20). |
 | P001-S07 | Family lock: permissions plus guard User Event. |
 | P001-S08 | Exchange rate watcher; depends on the processor. |

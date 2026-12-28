@@ -93,7 +93,6 @@ define([], () => {
      * Parses a percent field value to its decimal ratio (e.g., 1% -> 0.01).
      * Accepts decimal numbers (0.01 -> 0.01) or percent strings ('1.00%' -> 0.01).
      * Empty/null/undefined values default to 0.
-     * PENDING: confirm SuiteQL raw output for non-zero custitem_drt_ci_flete and custitem_drt_ci_maniobras (P001-S04).
      *
      * @param {number|string|null|undefined} value Raw percent input.
      * @returns {number|null} Decimal ratio or null when invalid.

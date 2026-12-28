@@ -19,9 +19,9 @@
   <audience>
     <allemployees>F</allemployees>
     <allpartners>F</allpartners>
-    <allroles>T</allroles>
+    <allroles>F</allroles>
     <globaledit>F</globaledit>
-    <ispublic>T</ispublic>
+    <ispublic>F</ispublic>
     <roles></roles>
   </audience>
   <filemappings>
@@ -108,6 +108,14 @@
     <recordmapping>
       <record>INVENTORYITEM</record>
       <fieldmappings>
+        <fieldmapping>
+          <field>COSTESTIMATE</field>
+          <columnreference>
+            <column>costestimate</column>
+            <file>INVENTORYITEM</file>
+            <type>NAME</type>
+          </columnreference>
+        </fieldmapping>
         <fieldmapping>
           <field>[scriptid=custitem11]</field>
           <columnreference>

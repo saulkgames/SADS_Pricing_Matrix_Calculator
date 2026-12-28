@@ -1,0 +1,20 @@
+<customlist scriptid="customlist_sads_pu_origin">
+  <description></description>
+  <isinactive>F</isinactive>
+  <isordered>F</isordered>
+  <name>SADS Price Update Origin</name>
+  <customvalues>
+    <customvalue scriptid="val_sads_pu_suitelet">
+      <isinactive>F</isinactive>
+      <value>Suitelet</value>
+    </customvalue>
+    <customvalue scriptid="val_sads_pu_fx">
+      <isinactive>F</isinactive>
+      <value>Exchange rate</value>
+    </customvalue>
+    <customvalue scriptid="val_sads_pu_retry">
+      <isinactive>F</isinactive>
+      <value>Retry</value>
+    </customvalue>
+  </customvalues>
+</customlist>

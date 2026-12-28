@@ -3,7 +3,7 @@ import file from 'N/file';
 import query from 'N/query';
 import task from 'N/task';
 import log from 'N/log';
-import entry from 'SuiteScripts/SADS_Pricing_Matrix_Calculator/spike/SADS_SS_spike_csv_import';
+import entry from 'SuiteScripts/SADS_Pricing_Matrix_Spike/SADS_SS_spike_csv_import';
 
 jest.mock('N/runtime');
 jest.mock('N/file');

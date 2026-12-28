@@ -1,5 +1,5 @@
-import rules from 'SuiteScripts/SADS_Pricing_Matrix_Calculator/spike/SADS_CM_spike_rules';
-import writer from 'SuiteScripts/SADS_Pricing_Matrix_Calculator/spike/SADS_CM_spike_item_writer';
+import rules from 'SuiteScripts/SADS_Pricing_Matrix_Spike/SADS_CM_spike_rules';
+import writer from 'SuiteScripts/SADS_Pricing_Matrix_Spike/SADS_CM_spike_item_writer';
 
 /**
  * Builds a fake N/record module whose loaded record exposes the given sublists.

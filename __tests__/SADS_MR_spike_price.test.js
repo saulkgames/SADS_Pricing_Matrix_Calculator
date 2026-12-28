@@ -1,7 +1,7 @@
 import runtime from 'N/runtime';
 import record from 'N/record';
 import log from 'N/log';
-import entry from 'SuiteScripts/SADS_Pricing_Matrix_Calculator/spike/SADS_MR_spike_price';
+import entry from 'SuiteScripts/SADS_Pricing_Matrix_Spike/SADS_MR_spike_price';
 
 jest.mock('N/runtime');
 jest.mock('N/record');
