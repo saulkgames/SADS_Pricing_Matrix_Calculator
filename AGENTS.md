@@ -36,6 +36,7 @@ Explicit approval: an affirmative reply to an action already described. It cover
 | plans/INDEX.md | Plans and their status | When creating or looking up a plan |
 | README.md | Overview for people | When usage changes |
 | docs/documentaci_n_del_proyecto_sads_pricing_matrix_calculator.md | Requirement source written by the user | When planning or changing scope |
+| docs/OPERATIONS.md | Environments, pre and post deployment checklist, rollback | Before and after every deploy |
 
 ## Approvals
 | ID | Action | Value |
@@ -81,4 +82,5 @@ See WORKFLOW.md, section Naming.
 
 ## Exceptions to common policies
 - WORKFLOW.md v0.1, Fast-track condition 1: TESTS.md does not count toward the 2-file limit. Temporary until WORKFLOW.md v0.2.
+- WORKFLOW.md v0.1, Lifecycle "in-progress; only one slice at a time": each slice declares `Parallel: yes` or `Parallel: no` (no when it shares a result or object with another slice); independent slices may run in parallel, one per session.
 - U-05 and U-06 allow no exception.

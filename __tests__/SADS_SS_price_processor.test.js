@@ -41,6 +41,30 @@ const paged = (rows) => ({
 
 const lastValues = () => record.submitFields.mock.calls[record.submitFields.mock.calls.length - 1][0].values;
 
+// All values saved in the record, as they end after every update.
+const savedValues = () => record.submitFields.mock.calls.reduce((all, [call]) => ({ ...all, ...call.values }), {});
+
+// Keeps the running record readable with its saved detail; `failOn` makes one update throw.
+const keepRunningRecord = (failOn) => {
+    record.submitFields.mockImplementation(({ values }) => {
+        if (failOn && failOn(values)) {
+            throw new Error('SAVE_FAILED');
+        }
+        if (values.custrecord_sads_pu_status === 2) {
+            entries = { running: { id: 7 } };
+        } else if (values.custrecord_sads_pu_status !== undefined) {
+            entries = {};
+        } else if (entries.running) {
+            entries.running.detail = values.custrecord_sads_pu_detail;
+        }
+    });
+};
+
+const importTasks = () => task.create.mock.calls.filter(([options]) => options.taskType === 'CSV_IMPORT');
+
+const inactiveItems = (count) =>
+    Array.from({ length: count }, (_, index) => ({ ...ITEM, id: 1000 + index, isinactive: 'T' }));
+
 beforeEach(() => {
     jest.clearAllMocks();
     entries = {};
@@ -84,7 +108,7 @@ describe('SADS_SS_price_processor', () => {
 
         expect(currency.exchangeRate).toHaveBeenCalledWith({ source: 'USD', target: 'MXN' });
         expect(file.create.mock.calls[0][0]).toEqual(expect.objectContaining({ name: 'sads_prices_7.csv', folder: 5 }));
-        expect(lastValues()).toEqual(expect.objectContaining({
+        expect(savedValues()).toEqual(expect.objectContaining({
             custrecord_sads_pu_status: 3,
             custrecord_sads_pu_task_id: 'TASK-1',
             custrecord_sads_pu_processed: 1,
@@ -102,7 +126,81 @@ describe('SADS_SS_price_processor', () => {
         expect(lastValues()).toEqual(expect.objectContaining({
             custrecord_sads_pu_status: 4,
             custrecord_sads_pu_skipped: 1,
-            custrecord_sads_pu_detail: 'SKIPPED 10: INACTIVE'
+            custrecord_sads_pu_detail: 'SKIPPED total 1 | INACTIVE 1\nSKIPPED 10: INACTIVE'
+        }));
+        expect(file.create).not.toHaveBeenCalled();
+    });
+
+    it('saves totals and detail while running, before the import is submitted', () => {
+        entries.queued = { id: 7, originname: 'Suitelet', family: '{"type":"price","id":1}' };
+        items = [ITEM, { ...ITEM, id: 11, isinactive: 'T' }];
+        const order = [];
+        record.submitFields.mockImplementation(({ values }) => {
+            order.push(values);
+        });
+        task.create.mockImplementation(({ taskType }) => ({
+            submit: () => {
+                order.push(taskType);
+                return 'TASK-1';
+            }
+        }));
+
+        entry.execute();
+
+        expect(order[0].custrecord_sads_pu_status).toBe(2);
+        expect(order[1]).toEqual({
+            custrecord_sads_pu_rate: 20,
+            custrecord_sads_pu_processed: 2,
+            custrecord_sads_pu_skipped: 1,
+            custrecord_sads_pu_detail: 'SKIPPED total 1 | INACTIVE 1\nSKIPPED 11: INACTIVE',
+            custrecord_sads_pu_csv_file: '900'
+        });
+        expect(order[2]).toBe('CSV_IMPORT');
+        expect(order[3]).toEqual({ custrecord_sads_pu_status: 3, custrecord_sads_pu_task_id: 'TASK-1' });
+        expect(file.create).toHaveBeenCalledTimes(1);
+    });
+
+    it('saves the complete list as a file when the skipped items do not fit', () => {
+        entries.queued = { id: 7, originname: 'Suitelet', family: '{"type":"price","id":1}' };
+        items = inactiveItems(4480);
+
+        entry.execute();
+
+        const [options] = file.create.mock.calls[0];
+        expect(options.name).toBe('sads_detail_7_skipped.csv');
+        expect(options.contents.trim().split('\n')).toHaveLength(4481);
+        expect(lastValues().custrecord_sads_pu_detail).toContain('Complete list: file 900');
+        expect(lastValues().custrecord_sads_pu_detail.length).toBeLessThanOrEqual(10000);
+    });
+
+    it('submits no import and fails the record when the detail cannot be saved', () => {
+        entries.queued = { id: 7, originname: 'Suitelet', family: '{"type":"price","id":1}' };
+        keepRunningRecord((values) => values.custrecord_sads_pu_csv_file !== undefined);
+
+        entry.execute();
+
+        expect(importTasks()).toHaveLength(0);
+        expect(lastValues()).toEqual(expect.objectContaining({
+            custrecord_sads_pu_status: 5,
+            custrecord_sads_pu_detail: 'SAVE_FAILED'
+        }));
+    });
+
+    it('keeps the skipped section when the import cannot be submitted', () => {
+        entries.queued = { id: 7, originname: 'Suitelet', family: '{"type":"price","id":1}' };
+        items = [ITEM, { ...ITEM, id: 11, isinactive: 'T' }];
+        keepRunningRecord();
+        task.create.mockReturnValue({
+            submit: () => {
+                throw new Error('IMPORT_REFUSED');
+            }
+        });
+
+        entry.execute();
+
+        expect(lastValues()).toEqual(expect.objectContaining({
+            custrecord_sads_pu_status: 5,
+            custrecord_sads_pu_detail: 'IMPORT_REFUSED\nSKIPPED total 1 | INACTIVE 1\nSKIPPED 11: INACTIVE'
         }));
     });
 
@@ -134,16 +232,17 @@ describe('SADS_SS_price_processor', () => {
             custrecord_sads_pu_status: 5,
             custrecord_sads_pu_failed: 1
         }));
-        expect(lastValues().custrecord_sads_pu_detail).toContain('SKIPPED 11: INACTIVE\nFAILED 10: MISMATCH');
+        expect(lastValues().custrecord_sads_pu_detail).toMatch(/^FAILED total 1 \| MISMATCH [^\n]+\nFAILED 10: MISMATCH [^\n]+\nSKIPPED 11: INACTIVE$/);
     });
 
     it('fails a record left running by an interrupted execution', () => {
-        entries.running = { id: 6, originname: 'Suitelet' };
+        entries.running = { id: 6, originname: 'Suitelet', detail: 'SKIPPED 11: INACTIVE' };
 
         entry.execute();
 
         expect(record.submitFields).toHaveBeenCalledWith(expect.objectContaining({ id: 6 }));
         expect(lastValues().custrecord_sads_pu_status).toBe(5);
+        expect(lastValues().custrecord_sads_pu_detail).toMatch(/^INTERRUPTED: [^\n]+\nSKIPPED 11: INACTIVE$/);
     });
 
     it('rejects a queued record with an unapproved origin', () => {

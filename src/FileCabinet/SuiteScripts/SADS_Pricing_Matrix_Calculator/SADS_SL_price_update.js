@@ -3,7 +3,8 @@
  * @NScriptType Suitelet
  * @NModuleScope SameAccount
  *
- * P001-S05: changes family values (edit -> preview -> confirm), queues the item update and shows the latest records.
+ * P001-S05: changes family values (edit -> preview -> confirm), queues the item update, shows the latest records,
+ * retries the failed ones and creates families.
  */
 define([
     'N/ui/serverWidget',
@@ -32,6 +33,8 @@ define([
     const ENTRY_COLUMNS = [
         ['id', 'ID'],
         ['statusname', 'Estado'],
+        ['originname', 'Origen'],
+        ['original', 'Original'],
         ['family', 'Familia'],
         ['processed', 'Procesados'],
         ['updated', 'Actualizados'],
@@ -53,6 +56,19 @@ define([
         ['maxpercent', 'Cambio máximo (%)']
     ];
     const MAX_CELL = 1000;
+    const NEW_TITLE = { price: 'Nueva familia de precio', margin: 'Nueva familia de margen' };
+    const NEW_FIELDS = {
+        price: [
+            ['name', 'Nombre'],
+            ['price', 'Precio base'],
+            ['spot', 'Precio spot'],
+            ['unit', 'Unidad de cotización']
+        ],
+        margin: [
+            ['name', 'Nombre'],
+            ['margin', 'Margen']
+        ]
+    };
 
     const messageOf = (error) => error.message || String(error);
 
@@ -71,9 +87,13 @@ define([
         return rules.readLimits(raw);
     };
 
+    const openStatusIds = (statuses) => OPEN_STATUSES.map((status) => statuses[status]);
+
+    const isRetryable = (entry, statuses) =>
+        [statuses.partial, statuses.failed].filter(Boolean).map(String).includes(String(entry.statusid));
+
     const readState = (type) => {
-        const statuses = data.statusIds();
-        const openIds = OPEN_STATUSES.map((status) => statuses[status]);
+        const openIds = openStatusIds(data.statusIds());
         return {
             families: familyData.listFamilies(type),
             ...priceRequest.readHistory(data.familyEntries(), type, openIds),
@@ -94,8 +114,8 @@ define([
         }
     };
 
-    const createForm = (notice) => {
-        const form = serverWidget.createForm({ title: TITLE });
+    const createForm = (notice, title = TITLE) => {
+        const form = serverWidget.createForm({ title });
         form.clientScriptModulePath = CLIENT_SCRIPT;
         if (notice) {
             form.addPageInitMessage({
@@ -116,6 +136,11 @@ define([
         return `${TYPE_LABEL[family.type]} ${family.id}${values}`;
     };
 
+    const suiteletUrl = (params) => {
+        const script = runtime.getCurrentScript();
+        return url.resolveScript({ scriptId: script.id, deploymentId: script.deploymentId, params });
+    };
+
     const addEntries = (form) => {
         const sublist = form.addSublist({
             id: 'custpage_entries',
@@ -126,10 +151,21 @@ define([
             const type = key === 'detail' ? serverWidget.FieldType.TEXTAREA : serverWidget.FieldType.TEXT;
             sublist.addField({ id: `custpage_${key}`, type, label });
         });
+        sublist.addField({
+            id: 'custpage_full',
+            type: serverWidget.FieldType.URL,
+            label: 'Detalle completo'
+        }).linkText = 'Ver detalle';
+        const statuses = data.statusIds();
         data.latestEntries().forEach((entry, line) => {
-            ENTRY_COLUMNS.forEach(([key]) => {
-                setCell(sublist, key, line, key === 'family' ? describeFamily(entry.family) : entry[key]);
-            });
+            const { summary, isLong } = priceRequest.summarizeDetail(entry.detail);
+            const shown = { ...entry, family: describeFamily(entry.family), detail: summary };
+            ENTRY_COLUMNS.forEach(([key]) => setCell(sublist, key, line, shown[key]));
+            // The detail page has the retry button.
+            if (isLong || isRetryable(entry, statuses)) {
+                // Not setCell: escaping "&" would break the link. The URL has only a numeric ID of ours.
+                sublist.setSublistValue({ id: 'custpage_full', line, value: suiteletUrl({ detail: Number(entry.id) }) });
+            }
         });
     };
 
@@ -188,7 +224,6 @@ define([
      * @param {{type: string, text: string, typed?: Object<string, string>, notice?: Object}} view What to show. `typed` keeps the values the user wrote.
      */
     const showEdit = (context, { type, text, typed = {}, notice }) => {
-        const script = runtime.getCurrentScript();
         const { families, lastChange } = readState(type);
         const wanted = text.toLowerCase();
         const visible = families.filter(
@@ -196,15 +231,60 @@ define([
         );
         const form = createForm(notice);
         addFilter(form, type, text);
+        form.addButton({ id: 'custpage_new', label: 'Nueva familia', functionName: 'newFamily' });
         addHidden(form, 'custpage_action', 'preview');
         // The type of the listed families. The filter can change without reloading the list.
         addHidden(form, 'custpage_listed_type', type);
         addHidden(form, 'custpage_listed_text', text);
-        addHidden(form, 'custpage_url', url.resolveScript({ scriptId: script.id, deploymentId: script.deploymentId }));
+        addHidden(form, 'custpage_url', suiteletUrl());
         addFamilies(form, type, visible, lastChange, typed);
         addEntries(form);
         form.addSubmitButton({ label: 'Vista previa' });
         context.response.writePage(form);
+    };
+
+    const showDetail = (context, id, entry) => {
+        const form = createForm(undefined, `Detalle del registro ${id}`);
+        const values = { ...entry, family: describeFamily(entry.family) };
+        const lines = ENTRY_COLUMNS.filter(([key]) => key !== 'id' && key !== 'detail').map(([key, label]) => {
+            const value = values[key] === null || values[key] === undefined ? '' : values[key];
+            return `<b>${label}:</b> ${escapeHtml(value)}`;
+        });
+        const retryable = isRetryable(entry, data.statusIds());
+        const retryId = retryable ? data.findRetry(id) : null;
+        if (retryId !== null) {
+            lines.push(`<b>Reintento:</b> ${escapeHtml(retryId)}`);
+        }
+        const header = lines.join('<br>');
+        form.addField({
+            id: 'custpage_full_detail',
+            type: serverWidget.FieldType.INLINEHTML,
+            label: 'Detalle'
+        }).defaultValue = `<p>${header}</p><pre style="white-space:pre-wrap;word-break:break-word">${escapeHtml(entry.detail || '')}</pre>`;
+        addHidden(form, 'custpage_url', suiteletUrl());
+        if (retryable && retryId === null) {
+            addHidden(form, 'custpage_action', 'retry');
+            addHidden(form, 'custpage_entry', String(id));
+            form.addSubmitButton({ label: 'Reintentar' });
+        }
+        form.addButton({ id: 'custpage_back', label: 'Regresar', functionName: 'goToList' });
+        context.response.writePage(form);
+    };
+
+    const handleDetail = (context) => {
+        const { parameters } = context.request;
+        const id = priceRequest.parseId(parameters.detail);
+        const entry = id === null ? null : data.readEntry(id);
+        if (entry) {
+            showDetail(context, id, entry);
+            return;
+        }
+        const text = id === null ? 'El ID del registro no es válido.' : `El registro ${id} no existe.`;
+        showEdit(context, {
+            type: priceRequest.parseType(parameters.type),
+            text: '',
+            notice: { type: 'ERROR', title: 'No se puede mostrar el detalle', text }
+        });
     };
 
     const previewCells = (change, summary) => {
@@ -346,6 +426,15 @@ define([
         }
     };
 
+    const redirectQueued = (type, entryIds, started) => {
+        const script = runtime.getCurrentScript();
+        redirect.toSuitelet({
+            scriptId: script.id,
+            deploymentId: script.deploymentId,
+            parameters: { type, entry: entryIds.join(','), started: started ? 'T' : 'F' }
+        });
+    };
+
     const handleConfirm = (context) => {
         const preview = familyData.takePreview(runtime.getCurrentUser().id, context.request.parameters.custpage_token);
         const reject = (type, text) =>
@@ -375,12 +464,139 @@ define([
             });
             return;
         }
+        redirectQueued(type, entryIds, started);
+    };
+
+    /**
+     * Validates on the server that a record can be retried. It writes nothing.
+     *
+     * @param {number|null} id Queue record ID.
+     * @returns {{family: {type: string, id: number}, items: number[]}} Family and items of the retry.
+     * @throws {Error} With the reason of the rejection.
+     */
+    const readRetry = (id) => {
+        if (id === null) {
+            throw new Error('El ID del registro no es válido.');
+        }
+        const entry = data.readEntry(id);
+        if (!entry) {
+            throw new Error(`El registro ${id} no existe.`);
+        }
+        const statuses = data.statusIds();
+        if (!isRetryable(entry, statuses)) {
+            throw new Error('Solo se puede reintentar un registro en Partial o Failed.');
+        }
+        const retryId = data.findRetry(id);
+        if (retryId !== null) {
+            throw new Error(`El registro ${id} ya se reintentó en el registro ${retryId}.`);
+        }
+        const family = priceRequest.readRetryFamily(entry.family);
+        const { open } = priceRequest.readHistory(data.familyEntries(), family.type, openStatusIds(statuses));
+        if (open.has(String(family.id))) {
+            throw new Error('La familia tiene un registro en proceso. Espera a que termine.');
+        }
+        const isFailed = String(entry.statusid) === String(statuses.failed);
+        return { family, items: priceRequest.readRetryItems(entry, isFailed, data.loadFile) };
+    };
+
+    const handleRetry = (context) => {
+        const id = priceRequest.parseId(context.request.parameters.custpage_entry);
+        let family;
+        let entryId;
+        try {
+            const retry = readRetry(id);
+            family = retry.family;
+            entryId = data.createEntry({
+                ...retry,
+                requestedBy: runtime.getCurrentUser().id,
+                origin: 'retry',
+                original: id
+            });
+            log.audit('Retry queued', { entryId, original: id, family });
+        } catch (error) {
+            log.error('Retry not created', { original: id, message: messageOf(error) });
+            showEdit(context, {
+                type: 'price',
+                text: '',
+                notice: { type: 'ERROR', title: 'No se creó el reintento', text: messageOf(error) }
+            });
+            return;
+        }
+        redirectQueued(family.type, [entryId], startProcessor([entryId]));
+    };
+
+    const addNewField = (form, key, label, value) => {
+        const isUnit = key === 'unit';
+        const field = form.addField({
+            id: `custpage_new_${key}`,
+            type: isUnit ? serverWidget.FieldType.SELECT : serverWidget.FieldType.TEXT,
+            label
+        });
+        field.isMandatory = true;
+        if (!isUnit) {
+            field.defaultValue = value;
+            return;
+        }
+        [{ id: '', name: '' }, ...familyData.listUnits()].forEach((unit) =>
+            field.addSelectOption({ value: unit.id, text: unit.name, isSelected: unit.id === value })
+        );
+    };
+
+    /**
+     * @param {Object} context Suitelet context.
+     * @param {{type: string, typed?: Object<string, string>, errors?: string|string[]}} view `typed` keeps the values the user wrote.
+     */
+    const showNewFamily = (context, { type, typed = {}, errors }) => {
+        const notice = errors && { type: 'ERROR', title: 'No se creó la familia', text: errors };
+        const form = createForm(notice, NEW_TITLE[type]);
+        NEW_FIELDS[type].forEach(([key, label]) => addNewField(form, key, label, typed[key] || ''));
+        addHidden(form, 'custpage_action', 'create');
+        addHidden(form, 'custpage_new_type', type);
+        addHidden(form, 'custpage_url', suiteletUrl());
+        form.addSubmitButton({ label: 'Crear familia' });
+        form.addButton({ id: 'custpage_back', label: 'Regresar', functionName: 'goToList' });
+        context.response.writePage(form);
+    };
+
+    const handleCreate = (context) => {
+        const { parameters } = context.request;
+        const type = priceRequest.parseType(parameters.custpage_new_type);
+        const typed = NEW_FIELDS[type].reduce(
+            (values, [key]) => ({ ...values, [key]: parameters[`custpage_new_${key}`] }),
+            {}
+        );
+        let id;
+        let errors;
+        try {
+            const state = {
+                families: familyData.listFamilies(type),
+                units: type === 'price' ? familyData.listUnits() : []
+            };
+            const result = rules.validateNewFamily(type, typed, state);
+            errors = result.errors;
+            if (errors.length === 0) {
+                id = familyData.createFamily(type, result.family);
+                log.audit('Family created', { type, id, family: result.family });
+            }
+        } catch (error) {
+            log.error('Family not created', { type, message: messageOf(error) });
+            errors = [messageOf(error)];
+        }
+        if (errors.length > 0) {
+            showNewFamily(context, { type, typed, errors });
+            return;
+        }
         const script = runtime.getCurrentScript();
         redirect.toSuitelet({
             scriptId: script.id,
             deploymentId: script.deploymentId,
-            parameters: { type, entry: entryIds.join(','), started: started ? 'T' : 'F' }
+            parameters: { type, created: id }
         });
+    };
+
+    const createdNotice = ({ created }) => {
+        const id = priceRequest.parseId(created);
+        return id === null ? undefined : { type: 'CONFIRMATION', title: 'Familia creada', text: `ID: ${id}.` };
     };
 
     const queuedNotice = ({ entry, started }) => {
@@ -394,12 +610,28 @@ define([
 
     const onRequest = (context) => {
         const { method, parameters } = context.request;
+        if (method !== 'POST' && parameters.detail !== undefined) {
+            handleDetail(context);
+            return;
+        }
+        if (method !== 'POST' && parameters.new !== undefined) {
+            showNewFamily(context, { type: priceRequest.parseType(parameters.new) });
+            return;
+        }
         if (method !== 'POST') {
             showEdit(context, {
                 type: priceRequest.parseType(parameters.type),
                 text: parameters.text || '',
-                notice: queuedNotice(parameters)
+                notice: createdNotice(parameters) || queuedNotice(parameters)
             });
+            return;
+        }
+        if (parameters.custpage_action === 'create') {
+            handleCreate(context);
+            return;
+        }
+        if (parameters.custpage_action === 'retry') {
+            handleRetry(context);
             return;
         }
         if (parameters.custpage_action === 'confirm') {

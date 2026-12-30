@@ -52,6 +52,7 @@ Update inventory item prices in bulk and with traceability from a single Suitele
 | DEC-26 | Resolves gaps 6 and 7 (user, 2026-12-22): the three stored legacy fields `custitem_drt_ci_precio_sin_margen`, `custitem_alm_preciofinal_almacenado` and `custitem_drt_ci_cargos_flete_mxn` are not written or rounded by the project; they stay out of the engine and the CSV. |
 | DEC-27 | Resolves the centésimas rounding (user, 2026-12-22): the legacy fields rounded by `customworkflow_alm_precios_a_centesimas` are out of scope and are no longer part of the price calculation; RN-06 covers the final price rounded by the project. The workflow is retired in P001-S09 without a replacement for those fields. |
 | DEC-28 | Resolves the Cost and Cost Estimate semantics (user, 2026-12-27, revised same day): the project does not write Purchase Price (`cost`); NetSuite derives it natively from the latest purchase. Cost Estimate (`costestimate`, Item Defined Cost) = final price `custitem11`, rounded to 2 decimals (RN-06). Supersedes DEC-22, which wrote both as the landed cost `custitem_alm_preciofinal_cargos`. |
+| DEC-29 | The Suitelet deployment always runs as Administrator, and its audience limits who can open it: Administrator and the five approved roles (user, 2026-12-30). The roles need no permission on the families, so DEC-20 can remove their Create and Edit. The audience and the validations of the Suitelet are the only access control. |
 
 ## Business rules (pure domain, no N/ modules)
 | ID | Rule |

@@ -79,4 +79,53 @@ describe('SADS_CM_price_batch', () => {
         expect(batch.finalStatus(2, 1)).toBe('partial');
         expect(batch.finalStatus(0, 3)).toBe('failed');
     });
+
+    const entriesOf = (count, reason, from = 0) =>
+        Array.from({ length: count }, (_, index) => ({ id: String(100000 + from + index), reason }));
+
+    it('bounds a large section to whole lines with totals per reason', () => {
+        const entries = [...entriesOf(234, 'INACTIVE'), ...entriesOf(4246, 'MISSING_PRICE_FAMILY', 234)];
+
+        const section = batch.buildSection('SKIPPED', entries, 900);
+        const lines = section.text.split('\n');
+
+        expect(section.truncated).toBe(true);
+        expect(section.text.length).toBeLessThanOrEqual(batch.SKIPPED_SECTION_LIMIT);
+        expect(lines[0]).toBe('SKIPPED total 4480 | INACTIVE 234 | MISSING_PRICE_FAMILY 4246');
+        expect(lines[lines.length - 1]).toBe('Complete list: file 900');
+        lines.slice(1, -1).forEach((line, index) => {
+            expect(line).toBe(`SKIPPED ${entries[index].id}: ${entries[index].reason}`);
+        });
+        const csv = batch.buildDetailCsv('SKIPPED', entries).trim().split('\n');
+        expect(csv[0]).toBe('internalid,status,reason');
+        expect(csv).toHaveLength(4481);
+        expect(csv[4480]).toBe('104479,SKIPPED,MISSING_PRICE_FAMILY');
+    });
+
+    it('keeps a small section complete and returns nothing without entries', () => {
+        expect(batch.buildSection('FAILED', [{ id: '10', reason: 'NOT_FOUND' }])).toEqual({
+            text: 'FAILED total 1 | NOT_FOUND 1\nFAILED 10: NOT_FOUND',
+            truncated: false
+        });
+        expect(batch.buildSection('SKIPPED', [])).toEqual({ text: '', truncated: false });
+    });
+
+    it('keeps two full sections within the detail limit', () => {
+        const failed = batch.buildSection('FAILED', entriesOf(5000, 'NOT_FOUND'), 901);
+        const skipped = batch.buildSection('SKIPPED', entriesOf(5000, 'INACTIVE'), 900);
+
+        const detail = batch.joinDetail([failed.text, skipped.text]);
+
+        expect(failed.text.length).toBeLessThanOrEqual(batch.FAILED_SECTION_LIMIT);
+        expect(detail).toBe(`${failed.text}\n${skipped.text}`);
+        expect(detail.length).toBeLessThanOrEqual(batch.DETAIL_LIMIT);
+        expect(batch.DETAIL_LIMIT).toBe(50000);
+    });
+
+    it('cuts an oversized detail at a line end', () => {
+        const detail = batch.joinDetail(['ERROR', `${'x'.repeat(100)}\n`.repeat(600)]);
+
+        expect(detail.length).toBeLessThanOrEqual(batch.DETAIL_LIMIT);
+        expect(detail.endsWith('x'.repeat(100))).toBe(true);
+    });
 });

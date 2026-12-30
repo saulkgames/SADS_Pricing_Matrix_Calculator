@@ -2,7 +2,8 @@
  * @NApiVersion 2.1
  * @NModuleScope SameAccount
  *
- * P001-S05: rules for a change of Price Family or Margin Family (DEC-15, DEC-21). No N/ imports.
+ * P001-S05: rules for a change (DEC-15, DEC-21) or a creation (DEC-20) of a Price Family or Margin Family.
+ * No N/ imports.
  * Messages are shown to the user, so they are in Spanish.
  */
 define(['./SADS_CM_price_request'], (priceRequest) => {
@@ -108,5 +109,66 @@ define(['./SADS_CM_price_request'], (priceRequest) => {
         return { changes: valid, errors };
     };
 
-    return { DEFAULT_LIMITS, readLimits, percentChange, validate };
+    const collapseSpaces = (text) => String(text || '').trim().replace(/\s+/g, ' ');
+
+    const checkName = (name, families) => {
+        if (!name) {
+            return ['El nombre es obligatorio.'];
+        }
+        const wanted = name.toLowerCase();
+        return families.some((family) => collapseSpaces(family.name).toLowerCase() === wanted)
+            ? [`Ya existe una familia activa con el nombre "${name}".`]
+            : [];
+    };
+
+    const checkNewNumber = (label, text, isInRange, rangeReason) => {
+        if (!String(text || '').trim()) {
+            return { errors: [`${label} es obligatorio.`] };
+        }
+        const value = priceRequest.parseNumber(text);
+        if (value === null) {
+            return { errors: [`${label} no es un número válido.`] };
+        }
+        return { value, errors: isInRange(value) ? [] : [`${label} ${rangeReason}.`] };
+    };
+
+    const checkNewPrice = (label, text) => {
+        const result = checkNewNumber(label, text, (value) => value > 0, 'debe ser mayor que 0');
+        if (result.value !== undefined && !hasTwoDecimals(result.value)) {
+            result.errors.push(`${label} admite máximo 2 decimales.`);
+        }
+        return result;
+    };
+
+    const checkUnit = (text, units) => {
+        if (!text) {
+            return ['La unidad de cotización es obligatoria.'];
+        }
+        return units.some((unit) => unit.id === String(text)) ? [] : ['La unidad de cotización no es válida.'];
+    };
+
+    /**
+     * Validates a new family. The caller writes nothing when there is one error.
+     *
+     * @param {string} type `price` or `margin`.
+     * @param {{name: string, price?: string, spot?: string, unit?: string, margin?: string}} input Text as submitted.
+     * @param {{families: Array<{name: string}>, units: Array<{id: string}>}} state Active families of the type and quote units.
+     * @returns {{family: Object, errors: string[]}} Values to save, valid only without errors.
+     */
+    const validateNewFamily = (type, input, { families, units }) => {
+        const name = collapseSpaces(input.name);
+        const errors = checkName(name, families);
+        if (type === 'margin') {
+            const margin = checkNewNumber('El margen', input.margin, (value) => value > 0 && value < 100, 'debe ser mayor que 0 y menor que 100');
+            return { family: { name, margin: margin.value }, errors: errors.concat(margin.errors) };
+        }
+        const price = checkNewPrice('El precio base', input.price);
+        const spot = checkNewPrice('El precio spot', input.spot);
+        return {
+            family: { name, price: price.value, spot: spot.value, unit: Number(input.unit) },
+            errors: errors.concat(price.errors, spot.errors, checkUnit(input.unit, units))
+        };
+    };
+
+    return { DEFAULT_LIMITS, readLimits, percentChange, validate, validateNewFamily };
 });

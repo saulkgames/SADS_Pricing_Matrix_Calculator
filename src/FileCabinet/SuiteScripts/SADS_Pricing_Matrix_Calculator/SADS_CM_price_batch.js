@@ -32,6 +32,11 @@ define(['./SADS_CM_price_engine'], (engine) => {
         costEstimate: 'costestimate'
     };
     const TOLERANCE = 0.005;
+    // The Detail field is Long Text (100,000 characters from SuiteScript); half is kept as margin.
+    const FAILED_SECTION_LIMIT = 40000;
+    const SKIPPED_SECTION_LIMIT = 10000;
+    const DETAIL_LIMIT = FAILED_SECTION_LIMIT + SKIPPED_SECTION_LIMIT;
+    const SECTION_LIMITS = { FAILED: FAILED_SECTION_LIMIT, SKIPPED: SKIPPED_SECTION_LIMIT };
 
     const money = (value) => value.toFixed(2);
 
@@ -181,7 +186,83 @@ define(['./SADS_CM_price_engine'], (engine) => {
         return updated > 0 ? 'partial' : 'failed';
     };
 
-    const formatDetail = (label, entries) => entries.map((entry) => `${label} ${entry.id}: ${entry.reason}`).join('\n');
+    // Totals per reason stay readable when item lines are left out. It must not parse as an item line.
+    const summaryLine = (label, entries) => {
+        const counts = new Map();
+        entries.forEach(({ reason }) => counts.set(reason, (counts.get(reason) || 0) + 1));
+        return [`${label} total ${entries.length}`, ...Array.from(counts, ([reason, count]) => `${reason} ${count}`)].join(' | ');
+    };
 
-    return { HEADERS, priceRows, buildBatch, parseCsv, reconcile, finalStatus, formatDetail };
+    /**
+     * Builds one bounded section of the Detail field: a summary line and as many whole item lines as fit.
+     *
+     * @param {'FAILED'|'SKIPPED'} label Section label.
+     * @param {Array<{id: string, reason: string}>} entries Items of the section.
+     * @param {number|string} [fileId] File with the complete list, named at the end of a truncated section.
+     * @returns {{text: string, truncated: boolean}} Section and whether lines were left out.
+     */
+    const buildSection = (label, entries, fileId) => {
+        if (entries.length === 0) {
+            return { text: '', truncated: false };
+        }
+        const summary = summaryLine(label, entries);
+        const lines = entries.map(({ id, reason }) => `${label} ${id}: ${reason}`);
+        // One character is left for the newline that joins the sections.
+        const limit = SECTION_LIMITS[label] - 1;
+        const full = [summary, ...lines].join('\n');
+        if (full.length <= limit) {
+            return { text: full, truncated: false };
+        }
+        const note = fileId === undefined ? [] : [`Complete list: file ${fileId}`];
+        const kept = [summary];
+        let length = [summary, ...note].join('\n').length;
+        for (const line of lines) {
+            length += line.length + 1;
+            if (length > limit) {
+                break;
+            }
+            kept.push(line);
+        }
+        return { text: [...kept, ...note].join('\n'), truncated: true };
+    };
+
+    /**
+     * CSV with every item of a section. No reason carries a comma or a quote.
+     *
+     * @param {'FAILED'|'SKIPPED'} label Section label.
+     * @param {Array<{id: string, reason: string}>} entries Items of the section.
+     * @returns {string} CSV text.
+     */
+    const buildDetailCsv = (label, entries) =>
+        `${['internalid,status,reason', ...entries.map(({ id, reason }) => `${id},${label},${reason}`)].join('\n')}\n`;
+
+    /**
+     * Joins the parts of the Detail field, cutting at a line end when they exceed the limit.
+     *
+     * @param {Array<string|null|undefined>} parts Texts in order of priority.
+     * @returns {string} Detail.
+     */
+    const joinDetail = (parts) => {
+        const text = parts.filter(Boolean).join('\n');
+        if (text.length <= DETAIL_LIMIT) {
+            return text;
+        }
+        const end = text.lastIndexOf('\n', DETAIL_LIMIT);
+        return text.slice(0, end > 0 ? end : DETAIL_LIMIT);
+    };
+
+    return {
+        HEADERS,
+        FAILED_SECTION_LIMIT,
+        SKIPPED_SECTION_LIMIT,
+        DETAIL_LIMIT,
+        priceRows,
+        buildBatch,
+        parseCsv,
+        reconcile,
+        finalStatus,
+        buildSection,
+        buildDetailCsv,
+        joinDetail
+    };
 });

@@ -1,2 +1,2 @@
-internalid, custitemalm_articulo_preciocotizacion, custitem_alm_preciofinal_cargos,custitem11,custitem_drt_ci_margen_para_venta,Item Pricing 1: Quantity, Item Pricing 1: Price Currency,Item Pricing 1: Price Level, Item Pricing 1: Price, Item Pricing 2: Quantity, Item Pricing 2: Price Currency,Item Pricing 2: Price Level, Item Pricing 2: Price
-13794,17.85,3526.2,4953.5,26,0,MXN,1,4801.75,0,MXN,6,3972.55
+internalid,cost, costestimate, custitemalm_articulo_preciocotizacion, custitem_alm_preciofinal_cargos,custitem11,custitem_drt_ci_margen_para_venta,Item Pricing 1: Quantity, Item Pricing 1: Price Currency,Item Pricing 1: Price Level, Item Pricing 1: Price, Item Pricing 2: Quantity, Item Pricing 2: Price Currency,Item Pricing 2: Price Level, Item Pricing 2: Price
+13794, 3337.95, 3337.95,17.85,3526.2,4953.5,26,0,MXN,1,4801.75,0,MXN,6,3972.55

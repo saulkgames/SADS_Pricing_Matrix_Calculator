@@ -43,14 +43,15 @@ define(['N/query', 'N/record', 'N/file', 'N/task', 'N/currency', 'N/runtime'], (
     const statusIds = () => listIds('customlist_sads_pu_status');
 
     /**
-     * Creates a queue record with origin Suitelet.
+     * Creates a queue record.
      *
-     * @param {{family: {type: string, id: number}, items: number[], requestedBy: number}} request Valid request.
+     * @param {{family: {type: string, id: number}, items: number[], requestedBy: number, origin?: string, original?: number}} request
+     *     Valid request. `origin` is a key of the origin list (default `suitelet`); `original` is the retried record.
      * @returns {number} Queue record ID.
      */
     const createEntry = (request) => {
         const status = statusIds().queued;
-        const origin = listIds('customlist_sads_pu_origin').suitelet;
+        const origin = listIds('customlist_sads_pu_origin')[request.origin || 'suitelet'];
         if (!status || !origin) {
             throw new Error('Queue status or origin list values were not found');
         }
@@ -62,14 +63,43 @@ define(['N/query', 'N/record', 'N/file', 'N/task', 'N/currency', 'N/runtime'], (
             items: request.items.length > 0 ? JSON.stringify(request.items) : '',
             requested_by: request.requestedBy
         };
+        if (request.original) {
+            values.original = request.original;
+        }
         Object.keys(values).forEach((key) => entry.setValue({ fieldId: `${FIELD}${key}`, value: values[key] }));
         return entry.save();
     };
 
+    // What the Suitelet shows of a queue record.
+    const ENTRY_SELECT = `SELECT id, ${FIELD}status AS statusid, BUILTIN.DF(${FIELD}status) AS statusname, BUILTIN.DF(${FIELD}origin) AS originname, ${FIELD}original AS original, ${FIELD}items AS items, ${FIELD}family AS family, ${FIELD}processed AS processed, ${FIELD}updated AS updated, ${FIELD}skipped AS skipped, ${FIELD}failed AS failed, ${FIELD}detail AS detail FROM ${QUEUE}`;
+
+    // The paged run does not keep the order of the subquery, so the newest 20 are sorted here.
     const latestEntries = () =>
-        run(
-            `SELECT * FROM (SELECT id, BUILTIN.DF(${FIELD}status) AS statusname, ${FIELD}family AS family, ${FIELD}processed AS processed, ${FIELD}updated AS updated, ${FIELD}skipped AS skipped, ${FIELD}failed AS failed, ${FIELD}detail AS detail FROM ${QUEUE} ORDER BY id DESC) WHERE ROWNUM <= 20`
+        [...run(`SELECT * FROM (${ENTRY_SELECT} ORDER BY id DESC) WHERE ROWNUM <= 20`)].sort(
+            (a, b) => Number(b.id) - Number(a.id)
         );
+
+    /**
+     * One queue record, with the same columns as `latestEntries`.
+     *
+     * @param {number} id Queue record ID.
+     * @returns {Object|null} Record values or null.
+     */
+    const readEntry = (id) => {
+        const rows = run(`${ENTRY_SELECT} WHERE id = ?`, [id]);
+        return rows.length > 0 ? rows[0] : null;
+    };
+
+    /**
+     * Retry of a queue record.
+     *
+     * @param {number} id Queue record ID.
+     * @returns {number|null} ID of the record that retries it, or null.
+     */
+    const findRetry = (id) => {
+        const rows = run(`SELECT id FROM ${QUEUE} WHERE ${FIELD}original = ? ORDER BY id DESC`, [id]);
+        return rows.length > 0 ? rows[0].id : null;
+    };
 
     /**
      * Status and family of the newest queue records, to find open records and the last family changes.
@@ -182,6 +212,8 @@ define(['N/query', 'N/record', 'N/file', 'N/task', 'N/currency', 'N/runtime'], (
     return {
         createEntry,
         latestEntries,
+        readEntry,
+        findRetry,
         familyEntries,
         run,
         startProcessor,

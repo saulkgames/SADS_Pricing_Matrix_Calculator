@@ -1,12 +1,11 @@
 # Status
-Updated: 2026-12-28
+Updated: 2026-12-30
 
 ## Current state
-- Active slice: [P001-S05](plans/P001-pricing-matrix/P001-S05-suitelet.md) Price update Suitelet. Give the authorized roles one screen to change Price Families and Margin Families, queue the recalculation and follow its result.
-- Increment 1 is deployed to sandbox and verified. Increment 2 is written and not deployed.
+- Active slice: None
 
 ## Next step
-User: review the code of P001-S05 increment 2 and run `npm test` and `suitecloud project:validate`. Then approve the sandbox deploy (A-04) for P001-S05-T06 and T07.
+Wait for the user to start the next slice (user, 2026-12-30: do not start it yet). Next in the plan: the family lock, P001-S06 and P001-S07. P001-S10 goes before P001-S09, because S09 retires the script that S10 replaces.
 
 ## Blockers
 - None.

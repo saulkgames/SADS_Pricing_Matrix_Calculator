@@ -13,9 +13,27 @@ define(['N/log', './SADS_CM_price_batch', './SADS_CM_price_data'], (log, batch, 
 
     const parseJson = (text, fallback) => (text ? JSON.parse(text) : fallback);
 
-    const fail = (ids, entryId, message) => {
-        log.error('Entry failed', { entryId, message });
-        data.updateEntry(entryId, { status: ids.failed, detail: message, finished: new Date() });
+    // The stored detail holds the skipped items, so the error message goes before it instead of replacing it.
+    const fail = (ids, entry, message) => {
+        log.error('Entry failed', { entryId: entry.id, message });
+        data.updateEntry(entry.id, {
+            status: ids.failed,
+            detail: batch.joinDetail([message, entry.detail]),
+            finished: new Date()
+        });
+    };
+
+    // A section that does not fit in Detail keeps its complete list in a CSV file.
+    const detailSection = (entryId, label, items) => {
+        const section = batch.buildSection(label, items);
+        if (!section.truncated) {
+            return section.text;
+        }
+        const fileId = data.saveCsv(
+            `sads_detail_${entryId}_${label.toLowerCase()}.csv`,
+            batch.buildDetailCsv(label, items)
+        );
+        return batch.buildSection(label, items, fileId).text;
     };
 
     const submit = (ids, entry) => {
@@ -31,15 +49,17 @@ define(['N/log', './SADS_CM_price_batch', './SADS_CM_price_data'], (log, batch, 
             rate,
             processed: rows.length,
             skipped: built.skipped.length,
-            detail: batch.formatDetail('SKIPPED', built.skipped)
+            detail: detailSection(entry.id, 'SKIPPED', built.skipped)
         };
         if (built.written.length === 0) {
             data.updateEntry(entry.id, { ...values, status: ids.succeeded, updated: 0, failed: 0, finished: new Date() });
             return;
         }
         const csvFileId = data.saveCsv(`sads_prices_${entry.id}.csv`, built.csv);
+        // Saved before the submit: if this save fails, no price changes.
+        data.updateEntry(entry.id, { ...values, csv_file: String(csvFileId) });
         const taskId = data.submitImport(csvFileId, `SADS price update ${entry.id}`);
-        data.updateEntry(entry.id, { ...values, status: ids.waiting, csv_file: String(csvFileId), task_id: taskId });
+        data.updateEntry(entry.id, { status: ids.waiting, task_id: taskId });
         log.audit('Import submitted', { entryId: entry.id, taskId, written: built.written.length });
     };
 
@@ -50,7 +70,7 @@ define(['N/log', './SADS_CM_price_batch', './SADS_CM_price_data'], (log, batch, 
         }
         const written = batch.parseCsv(data.loadFile(entry.csvfile));
         const result = batch.reconcile(written, data.readBack(written.map((row) => row.internalid)));
-        const detail = [entry.detail, batch.formatDetail('FAILED', result.failed)].filter(Boolean).join('\n');
+        const detail = batch.joinDetail([detailSection(entry.id, 'FAILED', result.failed), entry.detail]);
         data.updateEntry(entry.id, {
             status: ids[batch.finalStatus(result.updated.length, result.failed.length)],
             updated: result.updated.length,
@@ -65,7 +85,8 @@ define(['N/log', './SADS_CM_price_batch', './SADS_CM_price_data'], (log, batch, 
         try {
             action(ids, entry);
         } catch (error) {
-            fail(ids, entry.id, [entry.detail, error.message || String(error)].filter(Boolean).join('\n'));
+            // submit() may have saved the detail after `entry` was read.
+            fail(ids, data.findEntry(ids, 'running') || entry, error.message || String(error));
         }
     };
 
@@ -73,7 +94,7 @@ define(['N/log', './SADS_CM_price_batch', './SADS_CM_price_data'], (log, batch, 
         const ids = data.statusIds();
         const interrupted = data.findEntry(ids, 'running');
         if (interrupted) {
-            fail(ids, interrupted.id, 'INTERRUPTED: the previous execution did not finish this entry');
+            fail(ids, interrupted, 'INTERRUPTED: the previous execution did not finish this entry');
         }
         // One import at a time: the waiting record goes before any queued one.
         const waiting = data.findEntry(ids, 'waiting');

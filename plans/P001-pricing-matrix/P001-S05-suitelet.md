@@ -1,6 +1,6 @@
 # P001-S05: Price update Suitelet
 
-- Status: in-progress
+- Status: closed
 - Plan: [P001](plan-pmc.md)
 - Parallel: no
 
@@ -25,9 +25,16 @@ Give the authorized roles one screen to change Price Families and Margin Familie
   - Mandatory preview (DEC-14), not saved, computed with the engine: per family, items that will be updated, items skipped by reason, and minimum and maximum change of the final price against the stored `custitem11`, in MXN and in %. Items with an empty or zero `custitem11` are counted apart. The USD rate is shown when it applies.
   - Confirmation: validate again, save the family value, create one queue record per family with the old and the new value in Affected family, and start the processor once. The family is saved first because the processor reads the family value when it runs.
   - It replaces the form of increment 1 (item IDs and whole family), which was a test vehicle.
-- Increment 3, not started: retry and family creation.
+  - Bounded queue detail in the processor (P001-F19, approved by the user on 2026-12-28).
+  - List of queue records with a detail summary of at most 5 lines and a link to a page with the full detail (requested by the user on 2026-12-28), newest record first (P001-F20).
+- Increment 3, design approved by the user on 2026-12-30: retry and family creation. Built in two parts, A (retry) and B (family creation), because together they exceed the 5-file threshold; both go in one deploy.
   - Retry (DEC-11): a button on a Partial or Failed record creates a record with origin Retry, linked to the original, with only the failed items. If the original failed before any item was written, it takes the same items as the original. The retry uses the family values in effect when it runs. It covers the concurrent edits transferred from P001-S04 (P001-R05).
-  - Family creation (DEC-20): Price Family with name, base price, spot price and quote unit; Margin Family with name and margin. These are the mandatory fields of both records. A new family has no items, so no queue record is created.
+    - The button is on the detail page, so a Partial or Failed record always has the link to it. The server validates the request again.
+    - The failed items come from the detail, or from its complete-list file when they did not fit. If neither has as many items as the failed count, the retry is rejected.
+    - Its Affected family has no date (`at`), so a retry does not restart the 7-day rule of DEC-15.
+    - Rejected: a record without failures, one already retried, or a family with an open queue record. A failed retry is retried from its own record.
+    - Known limit: two simultaneous requests can create two retries. Both use the values in effect, so the effect is a repeated run.
+  - Family creation (DEC-20): Price Family with name, base price, spot price and quote unit; Margin Family with name and margin. These are the mandatory fields of both records. Prices: greater than 0 and at most 2 decimals; the spot price is informative, it records changes that are not to be applied to the price catalog (user, 2026-12-30), so it never enters the calculation; it keeps the same format rule because the field is mandatory. Names are compared without case or extra spaces. A new family has no items, so no queue record is created.
 
 ## Excludes
 - Changes to the pricing rules.
@@ -72,4 +79,14 @@ Set the Suitelet deployment to not deployed. Item values written by a test are c
 - 2026-12-27: development of increment 1 started. Built `SADS_SL_price_update.js` and `SADS_CM_price_request.js`, and extended `SADS_CM_price_data.js`; the processor now logs its remaining usage. Jest and validation pass (P001-S05-T01).
 - 2026-12-27: deployed to sandbox account 5490848_SB1 with user approval (A-04): `suitecloud project:deploy` 95/95, 0 errors; `project:validate` 37/37; `npm test` 15 suites, 120 tests. Suitelet deployment `customdeploy_sads_sl_price_update` is released. No item was written by the deploy.
 - 2026-12-27 sandbox verification: P001-S05-T03 passed (red `No se encoló` banner, no record created). P001-S05-T02 created queue record 1 and showed the green `Encolado` banner, but the record ended `Failed` with `MISMATCH cost costEstimate` for items 1486 and 1512; all other compared fields matched. The processor log shows `Remaining usage` 9928. Cause identified (P001-F18): `costestimate` is stored in the item base unit; the read-back now normalizes it with `unitstypeuom.conversionrate`. Deployed 2026-12-27 (93/93, 0 errors). Final re-run: queue record 4 (Price Family 24, items 1486 and 1512) reached Succeeded, processed 2, updated 2, skipped 0, failed 0, no detail; processor log `Remaining usage` 9928. P001-S05-T02 Ok; P001-F18 closed.
-- 2026-12-28: the user approved the criteria of increments 2 and 3 and the build order. Increment 2 written: `SADS_SL_price_update.js` (edit, preview, confirm), `SADS_CS_price_update.js`, `SADS_CM_family_rules.js`, `SADS_CM_price_preview.js`, `SADS_CM_family_data.js`, `SADS_CM_price_request.js` (rewritten; the item ID form is gone) and 4 script parameters for the limits. `SADS_CM_price_batch.js` now exposes `priceRows`, which the preview and the processor share, so both count the same items. The preview waits for its confirmation in the script cache for 30 minutes, is tied to its user and is confirmed once. The date of a change is saved in Affected family (`at`) and its days are counted in Sinaloa time (UTC-7). Jest passes (P001-S05-T04). Not run yet: `project:validate`, deploy and every sandbox step.
+- 2026-12-28: the user approved the criteria of increments 2 and 3 and the build order. Increment 2 written: `SADS_SL_price_update.js` (edit, preview, confirm), `SADS_CS_price_update.js`, `SADS_CM_family_rules.js`, `SADS_CM_price_preview.js`, `SADS_CM_family_data.js`, `SADS_CM_price_request.js` (rewritten; the item ID form is gone) and 4 script parameters for the limits. `SADS_CM_price_batch.js` now exposes `priceRows`, which the preview and the processor share, so both count the same items. The preview waits for its confirmation in the script cache for 30 minutes, is tied to its user and is confirmed once. The date of a change is saved in Affected family (`at`) and its days are counted in Sinaloa time (UTC-7). Jest passes (P001-S05-T04). At that point `project:validate`, the deploy and every sandbox step had not run.
+- 2026-12-28: `project:validate` and `npm test` pass on the project folder (P001-S05-T05). Code of increment 2 read by Claude: no blocking defect found. Only the sandbox can confirm that the Client Script updates the % change on a LIST sublist, and that a role other than Administrator can save a family and start the processor (P001-S05-T06, P001-S05-T07).
+- 2026-12-28: bounded queue detail built (P001-F19, P001-S05-T10) in `SADS_CM_price_batch.js` and `SADS_SS_price_processor.js`.
+- 2026-12-28: the user approved the code of increment 2 and its deploy (A-04). `suitecloud project:deploy` to sandbox account 5490848_SB1: 72/72 steps, 0 errors, 3 known warnings; Jest ran before it, 171 tests passed. The 4 limit parameters were created. No item or family was written by the deploy.
+- 2026-12-28: list summary, detail page and order built (P001-F20, P001-S05-T12) in `SADS_SL_price_update.js`, `SADS_CM_price_request.js` and `SADS_CM_price_data.js`.
+- 2026-12-28: deployed to sandbox account 5490848_SB1 with user approval (A-04): 66/66 steps, 0 errors, 3 known warnings; 187 Jest tests passed before it. The queue had no open record.
+- 2026-12-29: the back button of the detail page opens the list by its URL instead of the browser history (P001-S05-T14), in `SADS_SL_price_update.js` and `SADS_CS_price_update.js`. Not deployed.
+- 2026-12-30: `runasrole` ADMINISTRATOR added to the Suitelet deployment XML to match the change the user made in the sandbox UI (DEC-29). Not deployed.
+- 2026-12-30: increment 3 built (P001-S05-T08). Part A, retry: `SADS_CM_price_request.js`, `SADS_CM_price_data.js` and `SADS_SL_price_update.js`. Part B, family creation: `SADS_CM_family_rules.js`, `SADS_CM_family_data.js`, `SADS_SL_price_update.js` and `SADS_CS_price_update.js`. Not deployed.
+- 2026-12-30: increment 3, the back button fix and `runasrole` deployed to sandbox account 5490848_SB1 with user approval (A-04): 69/69 steps, 0 errors, 3 known warnings; 278 Jest tests passed before it. The queue had no open record.
+- 2026-12-30: P001-S05-T09 passed in the sandbox. The user approved the results and the commit; slice closed.

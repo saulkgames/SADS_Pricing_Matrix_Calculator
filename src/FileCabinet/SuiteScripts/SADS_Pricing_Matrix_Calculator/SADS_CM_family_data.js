@@ -2,13 +2,26 @@
  * @NApiVersion 2.1
  * @NModuleScope SameAccount
  *
- * P001-S05: NetSuite access of the Suitelet to the family records and to the previews waiting for confirmation.
  */
 define(['N/record', 'N/cache', './SADS_CM_price_data'], (record, cache, priceData) => {
     const FAMILY = {
-        price: { type: 'customrecord_pfp_famprecios', field: 'custrecord_drt_ci_f_precio' },
-        margin: { type: 'customrecord_pfp_fammargenes_', field: 'custrecord_drt_ci_m_margen' }
+        price: {
+            type: 'customrecord_pfp_famprecios',
+            field: 'custrecord_drt_ci_f_precio',
+            newFields: {
+                name: 'name',
+                price: 'custrecord_drt_ci_f_precio',
+                spot: 'custrecord_drt_ci_f_precio_spot',
+                unit: 'custrecord_alm_unidaddecotizacion_fam'
+            }
+        },
+        margin: {
+            type: 'customrecord_pfp_fammargenes_',
+            field: 'custrecord_drt_ci_m_margen',
+            newFields: { name: 'name', margin: 'custrecord_drt_ci_m_margen' }
+        }
     };
+    const UNIT_LIST = 'customlist_alm_lista_unidadcotizacion';
     const CACHE_NAME = 'sads_price_preview';
     const PREVIEW_SECONDS = 1800;
 
@@ -27,6 +40,27 @@ define(['N/record', 'N/cache', './SADS_CM_price_data'], (record, cache, priceDat
 
     const saveValue = (type, id, value) =>
         record.submitFields({ type: FAMILY[type].type, id: Number(id), values: { [FAMILY[type].field]: value } });
+
+    /**
+     * @returns {Array<{id: string, name: string}>} Active quote units.
+     */
+    const listUnits = () =>
+        priceData
+            .run(`SELECT id, name FROM ${UNIT_LIST} WHERE isinactive = 'F' ORDER BY id`)
+            .map((row) => ({ id: String(row.id), name: decodeName(row.name) }));
+
+    /**
+     * @param {string} type `price` or `margin`.
+     * @param {Object} family Valid values of `validateNewFamily`.
+     * @returns {number} ID of the new family.
+     */
+    const createFamily = (type, family) => {
+        const created = record.create({ type: FAMILY[type].type });
+        Object.entries(FAMILY[type].newFields).forEach(([key, fieldId]) =>
+            created.setValue({ fieldId, value: family[key] })
+        );
+        return created.save();
+    };
 
     const previews = () => cache.getCache({ name: CACHE_NAME, scope: cache.Scope.PRIVATE });
 
@@ -59,5 +93,5 @@ define(['N/record', 'N/cache', './SADS_CM_price_data'], (record, cache, priceDat
         return JSON.parse(text);
     };
 
-    return { listFamilies, saveValue, savePreview, takePreview };
+    return { listFamilies, listUnits, createFamily, saveValue, savePreview, takePreview };
 });

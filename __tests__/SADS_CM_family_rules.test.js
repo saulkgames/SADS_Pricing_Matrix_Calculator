@@ -63,6 +63,62 @@ describe('SADS_CM_family_rules', () => {
         expect(rules.validate('price', changes(200), state, rules.DEFAULT_LIMITS).errors).toHaveLength(12);
     });
 
+    describe('new family', () => {
+        const state = { families: [{ id: '24', name: 'Fam  Uno' }], units: [{ id: '1' }, { id: '2' }] };
+        const price = (values) =>
+            rules.validateNewFamily('price', { name: 'Nueva', price: '10', spot: '11', unit: '2', ...values }, state);
+        const margin = (values) => rules.validateNewFamily('margin', { name: 'Nueva', margin: '25', ...values }, state);
+
+        it('returns the values to save, with the spaces of the name collapsed', () => {
+            expect(price({ name: '  Fam \t  Dos ', price: '1,234.56', spot: '0.01' })).toEqual({
+                family: { name: 'Fam Dos', price: 1234.56, spot: 0.01, unit: 2 },
+                errors: []
+            });
+            expect(margin({ margin: '99.999' })).toEqual({ family: { name: 'Nueva', margin: 99.999 }, errors: [] });
+        });
+
+        it.each(['price', 'spot'])('validates the %s price', (key) => {
+            const reasons = (value) => price({ [key]: value }).errors;
+            expect(reasons('0.01')).toEqual([]);
+            expect(reasons('10.25')).toEqual([]);
+            expect(reasons('0')[0]).toContain('mayor que 0');
+            expect(reasons('-1')[0]).toContain('mayor que 0');
+            expect(reasons('10.005')[0]).toContain('máximo 2 decimales');
+            expect(reasons('abc')[0]).toContain('no es un número válido');
+            expect(reasons('  ')[0]).toContain('es obligatorio');
+            expect(reasons(undefined)[0]).toContain('es obligatorio');
+        });
+
+        it.each(['0.01', '99.99'])('accepts the margin %p', (value) => {
+            expect(margin({ margin: value }).errors).toEqual([]);
+        });
+
+        it.each(['0', '-1', '100', '100.01', 'x', '', undefined])('rejects the margin %p', (value) => {
+            expect(margin({ margin: value }).errors).toHaveLength(1);
+        });
+
+        it('rejects the name of a family of the same type, ignoring case and spaces', () => {
+            expect(price({ name: ' FAM UNO ' }).errors[0]).toContain('Ya existe');
+            expect(margin({ name: 'fam    uno' }).errors[0]).toContain('Ya existe');
+            expect(price({ name: 'Fam Uno 2' }).errors).toEqual([]);
+        });
+
+        it.each(['', '   ', undefined])('requires a name, not %p', (name) => {
+            expect(margin({ name }).errors).toEqual(['El nombre es obligatorio.']);
+        });
+
+        it('requires a listed quote unit', () => {
+            expect(price({ unit: '' }).errors[0]).toContain('obligatoria');
+            expect(price({ unit: undefined }).errors[0]).toContain('obligatoria');
+            expect(price({ unit: '3' }).errors[0]).toContain('no es válida');
+        });
+
+        it('returns every error', () => {
+            expect(rules.validateNewFamily('price', {}, state).errors).toHaveLength(4);
+            expect(rules.validateNewFamily('margin', {}, state).errors).toHaveLength(2);
+        });
+    });
+
     it('reads the limits from the parameters, with 0 as a valid value', () => {
         expect(rules.readLimits({ maxPricePct: '3.5', minDays: 0, maxMarginPct: '', maxFamilies: 'x' })).toEqual({
             maxPricePct: 3.5,

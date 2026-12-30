@@ -57,3 +57,82 @@ describe('SADS_CM_price_request', () => {
         expect(request.formatDay('2026-12-21T06:30:00.000Z')).toBe('2026-12-20');
     });
 });
+
+describe('SADS_CM_price_request: detail summary', () => {
+    const items = (count) => Array.from({ length: count }, (unused, index) => `SKIPPED ${index + 1}: INACTIVE`);
+
+    it.each([null, undefined, ''])('gives an empty summary for %p', (text) => {
+        expect(request.summarizeDetail(text)).toEqual({ summary: '', isLong: false });
+    });
+
+    it('keeps up to 5 lines as they are', () => {
+        const text = items(5).join('\n');
+        expect(request.summarizeDetail(text)).toEqual({ summary: text, isLong: false });
+    });
+
+    it('shows the first item lines of an older record', () => {
+        expect(request.summarizeDetail(items(6).join('\n'))).toEqual({
+            summary: items(5).join('\n'),
+            isLong: true
+        });
+    });
+
+    it('shows the error message, the totals and the file note instead of item lines', () => {
+        const totals = 'SKIPPED total 576 | INACTIVE 263 | MISSING_PRICE_FAMILY 313';
+        const text = ['Import failed', totals, ...items(20), 'Complete list: file 123'].join('\n');
+        expect(request.summarizeDetail(text)).toEqual({
+            summary: ['Import failed', totals, 'Complete list: file 123'].join('\n'),
+            isLong: true
+        });
+    });
+
+    it('cuts a very long line and marks it as long', () => {
+        const { summary, isLong } = request.summarizeDetail('x'.repeat(500));
+        expect(summary).toBe(`${'x'.repeat(197)}...`);
+        expect(isLong).toBe(true);
+    });
+});
+
+describe('SADS_CM_price_request: retry', () => {
+    const load = jest.fn();
+    beforeEach(() => load.mockReset());
+
+    it('keeps only the type and ID of the family', () => {
+        expect(request.readRetryFamily('{"type":"margin","id":85,"old":25,"new":30,"at":"2026-12-28"}')).toEqual({
+            type: 'margin',
+            id: 85
+        });
+    });
+
+    it.each([null, '', 'x', '{}', '{"type":"price"}', '{"type":"price","id":0}', '{"type":"other","id":1}'])(
+        'rejects the family %p',
+        (text) => {
+            expect(() => request.readRetryFamily(text)).toThrow('familia válida');
+        }
+    );
+
+    it('takes the failed items from the detail without reading the totals line as an item', () => {
+        const entry = { failed: '2', detail: 'FAILED total 2 | NOT_FOUND 2\nFAILED 5: NOT_FOUND\nFAILED 6: NOT_FOUND' };
+
+        expect(request.readRetryItems(entry, false, load)).toEqual([5, 6]);
+        expect(load).not.toHaveBeenCalled();
+    });
+
+    it('takes them from the complete list when the detail was cut', () => {
+        load.mockReturnValue('internalid,status,reason\r\n5,FAILED,NOT_FOUND\r\n6,FAILED,MISMATCH level1 level6\r\n');
+        const entry = { failed: 2, detail: 'FAILED 5: NOT_FOUND\nComplete list: file 123' };
+
+        expect(request.readRetryItems(entry, true, load)).toEqual([5, 6]);
+        expect(load).toHaveBeenCalledWith('123');
+    });
+
+    it.each([null, '', 0, '0'])('with failed count %p, repeats the original items only for a Failed record', (failed) => {
+        expect(request.readRetryItems({ failed, items: '["5",6]' }, true, load)).toEqual([5, 6]);
+        expect(request.readRetryItems({ failed, items: null }, true, load)).toEqual([]);
+        expect(() => request.readRetryItems({ failed, items: '[5]' }, false, load)).toThrow('no tiene artículos fallidos');
+    });
+
+    it.each(['5', '{"id":5}', '[0]', 'x'])('rejects the item list %p instead of taking the whole family', (items) => {
+        expect(() => request.readRetryItems({ failed: 0, items }, true, load)).toThrow('no es válida');
+    });
+});
