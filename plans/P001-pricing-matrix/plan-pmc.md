@@ -53,6 +53,7 @@ Update inventory item prices in bulk and with traceability from a single Suitele
 | DEC-27 | Resolves the centésimas rounding (user, 2026-12-22): the legacy fields rounded by `customworkflow_alm_precios_a_centesimas` are out of scope and are no longer part of the price calculation; RN-06 covers the final price rounded by the project. The workflow is retired in P001-S09 without a replacement for those fields. |
 | DEC-28 | Resolves the Cost and Cost Estimate semantics (user, 2026-12-27, revised same day): the project does not write Purchase Price (`cost`); NetSuite derives it natively from the latest purchase. Cost Estimate (`costestimate`, Item Defined Cost) = final price `custitem11`, rounded to 2 decimals (RN-06). Supersedes DEC-22, which wrote both as the landed cost `custitem_alm_preciofinal_cargos`. |
 | DEC-29 | The Suitelet deployment always runs as Administrator, and its audience limits who can open it: Administrator and the five approved roles (user, 2026-12-30). The roles need no permission on the families, so DEC-20 can remove their Create and Edit. The audience and the validations of the Suitelet are the only access control. |
+| DEC-30 | The family lock is configuration only, without a guard script, and P001-S07 is merged into P001-S06 (user, 2026-12-30). Both family records use a permission list: only Administrators edit from the record, the other roles only view, and everyone else changes families through the Suitelet. Accepted risk: a price or margin that an Administrator changes on the record does not update the items and does not count for the 7-day rule of DEC-15. |
 
 ## Business rules (pure domain, no N/ modules)
 | ID | Rule |
@@ -80,7 +81,6 @@ Architecture level 2 (ports and adapters): several script types share the same r
 | Saved CSV import | `custimport_sads_prices_update` (SDF object, per P001-S02) | Processor | Map the item Internal ID, `custitem11`, `custitem_alm_preciofinal_cargos`, the quote, the margin and price levels 1 and 6. |
 | CSV rows module | `SADS_CM_price_batch.js` (replaces the spike module) | Processor | Build the CSV rows from the engine results, skip items with a reason, reconcile the read-back. |
 | Exchange rate watcher | `SADS_SS_fx_watch.js` / `customscript_sads_ss_fx_watch` | Daily schedule | Compare the USD rate of the day with the last applied rate; queue an entry when the change reaches the threshold. |
-| Family guard | `SADS_UE_family_guard.js` / `customscript_sads_ue_family_guard` | beforeSubmit on both family records, including inline edit (xedit) | Reject price or margin changes that do not come from the Suitelet. |
 | Item price client | `SADS_CS_item_price.js` / `customscript_sads_cs_item_price` | Manual item edit in the UI | Recalculates prices with the engine when a stored formula-input field changes (DEC-24); runs the same rules as the processor validation (DEC-19). |
 | Item price guard | `SADS_UE_item_price_guard.js` / `customscript_sads_ue_item_price_guard` | beforeSubmit / afterSubmit on inventory items | Keeps stored price fields and price levels consistent outside the processor, with the same rules as the processor validation (DEC-19); level 6 uses factor 1.08 (DEC-24). |
 | Pricing engine | `SADS_CM_price_engine.js` | - | RN-01 to RN-10. |
@@ -141,8 +141,8 @@ New queue record `customrecord_sads_price_update`:
 Candidate slices, written as files once the previous ones settle the unknowns:
 | Candidate | Result |
 | --- | --- |
-| P001-S06 | Block family creation via UI: change the two family records' access type to "Use Permission List" with no Create for the relevant roles, so families are created only through the Suitelet (DEC-20). |
-| P001-S07 | Family lock: permissions plus guard User Event. |
+| P001-S06 | Family lock by configuration, no script (DEC-20, DEC-30). Both family records: access type "Use Permission List" with View for every role that uses families today, and inline editing, inline deleting and quick add turned off. Starts with two checks: the inventory of those roles, and a sandbox test of whether the Core Admin Permission, which three of the five approved roles have, bypasses the list. Verified by hand in the sandbox with two or three roles, including that the Suitelet still saves and creates families. |
+| P001-S07 | Merged into P001-S06 (DEC-30). The ID is not reused. |
 | P001-S08 | Exchange rate watcher; depends on the processor. |
 | P001-S09 | Production deployment, retiring `customworkflow48`, `customworkflow49`, `customscript_drt_item_ue`, `customscript_drt_ci_coto_articulo_ue`, `customworkflow_alm_precios_a_centesimas`, the saved searches `customsearch2607` and `customsearch2608`, the locked script and the CSV process (DEC-17, DEC-18), with written rollback. Excludes or retires the spike objects, parameterizes file and folder per environment, and defines who replaces the rounding of the centésimas workflow (P001-F13). Starts with the scriptid and definition comparison between sandbox and production (P001-R11). |
 | P001-S10 | Manual item edit suite: Client Script recalculation and item User Event guards, which replace the derivation of `customscript_drt_item_ue` (DEC-17, DEC-18, DEC-24). Depends on gate (c) and on `INVTITEM.RUNITPRICE`; adds a regression run of the processor with the guards active. |

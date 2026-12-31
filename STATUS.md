@@ -5,7 +5,7 @@ Updated: 2026-12-30
 - Active slice: None
 
 ## Next step
-Wait for the user to start the next slice (user, 2026-12-30: do not start it yet). Next in the plan: the family lock, P001-S06 and P001-S07. P001-S10 goes before P001-S09, because S09 retires the script that S10 replaces.
+Wait for the user to start the next slice (user, 2026-12-30: do not start it yet). Next in the plan: the family lock by configuration, P001-S06 (DEC-30). P001-S10 goes before P001-S09, because S09 retires the script that S10 replaces.
 
 ## Blockers
 - None.
